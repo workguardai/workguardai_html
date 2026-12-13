@@ -14,6 +14,7 @@ const PAGES = [
   { template: await readFile('src/news.html', 'utf8'), slug: 'news/', title: 'news.title', description: 'news.metaDesc' },
   { template: await readFile('src/press.html', 'utf8'), slug: 'press/', title: 'press.title', description: 'press.metaDesc' },
   { template: await readFile('src/concept.html', 'utf8'), slug: 'concept/', title: 'cp.title', description: 'cp.metaDesc' },
+  { template: await readFile('src/founder.html', 'utf8'), slug: 'founder/', title: 'fd.title', description: 'fd.metaDesc', profile: true },
   ...news.filter((n) => n.article).map((item) => ({ template: articleTemplate, slug: `news/${item.id}/`, item })),
 ];
 const LANGS = config.languages;
@@ -28,6 +29,37 @@ const pathOf = (lang) => (lang === 'en' ? '' : `${lang}/`);
 // A translation stays out of search engines until a native speaker has reviewed it.
 const indexable = (lang) => (dicts[lang]._meta?.status ?? 'source') !== 'needs native review';
 const urlOf = (lang, slug = '') => `${config.baseUrl}/${pathOf(lang)}${slug}`;
+
+// Structured data (schema.org JSON-LD): who the company is and who founded it, the same on every page,
+// so search engines and AI assistants connect workguardai.com, WorkGuardAI Ab and Endrit Kola.
+const ORG_ID = `${config.baseUrl}/#organization`;
+const PERSON_ID = `${config.baseUrl}/founder/#endrit-kola`;
+const WEBSITE_ID = `${config.baseUrl}/#website`;
+const schemaGraph = [
+  {
+    "@type": "Organization", "@id": ORG_ID, name: "WorkGuardAI", legalName: "WorkGuardAI Ab", url: `${config.baseUrl}/`,
+    logo: { "@type": "ImageObject", url: `${config.baseUrl}/assets/img/apple-touch-icon.png`, width: 180, height: 180 },
+    description: dicts.en["meta.description"], email: "ek@workguardai.com",
+    foundingDate: "2024", foundingLocation: { "@type": "Place", name: "Finland" },
+    address: { "@type": "PostalAddress", addressLocality: "Espoo", addressCountry: "FI" },
+    identifier: { "@type": "PropertyValue", propertyID: "Finnish Business ID (Y-tunnus)", value: "3465002-8" },
+    founder: { "@id": PERSON_ID },
+    sameAs: ["https://www.linkedin.com/company/workguardai", "https://www.instagram.com/workguardai/"],
+  },
+  {
+    "@type": "Person", "@id": PERSON_ID, name: "Endrit Kola", givenName: "Endrit", familyName: "Kola",
+    jobTitle: "Founder & CEO", worksFor: { "@id": ORG_ID }, url: `${config.baseUrl}/founder/`,
+    image: `${config.baseUrl}/assets/img/team-endrit-kola-384.webp`, description: dicts.en["fd.metaDesc"],
+    birthPlace: { "@type": "Place", name: "Fushë-Arrëz, Mirditë, Albania", address: { "@type": "PostalAddress", addressLocality: "Fushë-Arrëz", addressRegion: "Mirditë", addressCountry: "AL" } },
+    nationality: [{ "@type": "Country", name: "Albania" }, { "@type": "Country", name: "Denmark" }],
+    alumniOf: { "@type": "CollegeOrUniversity", name: "Aarhus University", sameAs: "https://en.wikipedia.org/wiki/Aarhus_University" },
+    workLocation: ["Barcelona, Spain", "Madrid, Spain", "Helsinki, Finland"].map((name) => ({ "@type": "Place", name })),
+    knowsAbout: ["Construction technology", "Computer vision", "IoT sensors", "International business"],
+    sameAs: ["https://www.linkedin.com/in/endritkola/"],
+  },
+  { "@type": "WebSite", "@id": WEBSITE_ID, name: "WorkGuardAI", url: `${config.baseUrl}/`, publisher: { "@id": ORG_ID }, inLanguage: config.languages },
+];
+const jsonLd = (extra) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [...schemaGraph, ...extra] }).replace(/</g, "\\u003c")}</script>`;
 
 // Shared blocks, inserted with {{@name}} before the text keys are filled in.
 const PARTIALS = {
@@ -133,7 +165,7 @@ for (const lang of LANGS) {
   const missing = [...usedKeys].filter((k) => !(k in t));
   if (missing.length) console.warn(`${lang}: ${missing.length} missing, using English: ${missing.join(', ')}`);
 
-  for (const { template, slug, item, title: titleKey, description: descriptionKey } of PAGES) {
+  for (const { template, slug, item, profile, title: titleKey, description: descriptionKey } of PAGES) {
     const depth = (lang === 'en' ? 0 : 1) + slug.split('/').filter(Boolean).length;
     const base = '../'.repeat(depth);
     const langnav = LANGS.map((l) => {
@@ -180,6 +212,8 @@ for (const lang of LANGS) {
       og: [...og, ...twitter].join('\n'),
       press: `${base}${pathOf(lang)}press/`,
       conceptPage: `${base}${pathOf(lang)}concept/`,
+      founderPage: `${base}${pathOf(lang)}founder/`,
+      jsonld: jsonLd(profile ? [{ "@type": "ProfilePage", url: urlOf(lang, slug), inLanguage: lang, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : []),
       // The hero's second button appears once site.config.json has a deck link.
       deckButton: config.deckUrl ? `<a class="btn btn-ghost" href="${esc(config.deckUrl)}">${esc(text(t, 'home.deck'))}</a>` : '',
       eventList: upcoming.map((n) => eventRow(n, lang, home, t)).join('\n'),

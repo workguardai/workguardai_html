@@ -7,6 +7,7 @@
 <meta name="description" content="{{press.metaDesc}}">
 {{@robots}}
 {{@og}}
+{{@jsonld}}
 <meta name="theme-color" content="#0E0B2B">
 <link rel="icon" href="{{@base}}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="{{@base}}assets/img/favicon-32.png">
@@ -42,7 +43,7 @@
     <p lang="en">WorkGuardAI is a construction technology company founded in Finland in 2024. Its working prototype reads the DWG plan a site already has and estimates groundwork progress from ordinary site photos, using an open-source AI depth model. It compares estimated depth with planned depth at each point of the plan and sends email alerts. The prototype has been tested on one real project plan but not yet on a live site. A first field test is the next step.</p>
 
     <h2>{{press.founderH}}</h2>
-    <p>Endrit Kola, {{team.ceo}}</p>
+    <p><a href="{{@founderPage}}">Endrit Kola</a>, {{team.ceo}}</p>
 
     <h2>{{press.factsH}}</h2>
     <dl class="press-facts">

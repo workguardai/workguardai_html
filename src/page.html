@@ -7,6 +7,7 @@
 <meta name="description" content="{{meta.description}}">
 {{@robots}}
 {{@og}}
+{{@jsonld}}
 <meta name="theme-color" content="#0E0B2B">
 <link rel="icon" href="{{@base}}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="icon" type="image/png" sizes="32x32" href="{{@base}}assets/img/favicon-32.png">
@@ -239,7 +240,7 @@
       <p class="x-label x-kicker">{{team.index}}</p>
       <h2 id="team-title">{{home.teamH2}}</h2>
       <ul class="x-team">
-        <li class="reveal"><picture><source type="image/avif" srcset="{{@base}}assets/img/team-endrit-kola-192.avif 1x, {{@base}}assets/img/team-endrit-kola-384.avif 2x"><img src="{{@base}}assets/img/team-endrit-kola-192.webp" srcset="{{@base}}assets/img/team-endrit-kola-192.webp 1x, {{@base}}assets/img/team-endrit-kola-384.webp 2x" width="120" height="120" loading="lazy" decoding="async" alt="Endrit Kola"></picture><strong>Endrit Kola</strong><span>{{team.ceo}}</span><a href="https://www.linkedin.com/in/endritkola/" rel="noopener" target="_blank">LinkedIn<span class="visually-hidden"> {{newtab}}</span></a></li>
+        <li class="reveal"><picture><source type="image/avif" srcset="{{@base}}assets/img/team-endrit-kola-192.avif 1x, {{@base}}assets/img/team-endrit-kola-384.avif 2x"><img src="{{@base}}assets/img/team-endrit-kola-192.webp" srcset="{{@base}}assets/img/team-endrit-kola-192.webp 1x, {{@base}}assets/img/team-endrit-kola-384.webp 2x" width="120" height="120" loading="lazy" decoding="async" alt="Endrit Kola"></picture><strong>Endrit Kola</strong><span>{{team.ceo}}</span><a href="{{@founderPage}}">{{fd.teamLink}}</a><a href="https://www.linkedin.com/in/endritkola/" rel="noopener" target="_blank">LinkedIn<span class="visually-hidden"> {{newtab}}</span></a></li>
         <li class="reveal"><picture><source type="image/avif" srcset="{{@base}}assets/img/team-maiju-karhu-192.avif 1x, {{@base}}assets/img/team-maiju-karhu-384.avif 2x"><img src="{{@base}}assets/img/team-maiju-karhu-192.webp" srcset="{{@base}}assets/img/team-maiju-karhu-192.webp 1x, {{@base}}assets/img/team-maiju-karhu-384.webp 2x" width="120" height="120" loading="lazy" decoding="async" alt="Maiju Karhu"></picture><strong>Maiju Karhu</strong><span>{{team.advisor}}</span><a href="https://www.linkedin.com/in/maiju-karhu/" rel="noopener" target="_blank">LinkedIn<span class="visually-hidden"> {{newtab}}</span></a></li>
         <li class="reveal"><picture><source type="image/avif" srcset="{{@base}}assets/img/team-larissa-chaves-192.avif 1x, {{@base}}assets/img/team-larissa-chaves-384.avif 2x"><img src="{{@base}}assets/img/team-larissa-chaves-192.webp" srcset="{{@base}}assets/img/team-larissa-chaves-192.webp 1x, {{@base}}assets/img/team-larissa-chaves-384.webp 2x" width="120" height="120" loading="lazy" decoding="async" alt="Larissa Chaves"></picture><strong>Larissa Chaves</strong><span>{{team.techContrib}}</span><a href="https://www.linkedin.com/in/larissa-delara-chaves/" rel="noopener" target="_blank">LinkedIn<span class="visually-hidden"> {{newtab}}</span></a></li>
         <li class="reveal"><picture><source type="image/avif" srcset="{{@base}}assets/img/team-pratham-srivastava-192.avif 1x, {{@base}}assets/img/team-pratham-srivastava-384.avif 2x"><img src="{{@base}}assets/img/team-pratham-srivastava-192.webp" srcset="{{@base}}assets/img/team-pratham-srivastava-192.webp 1x, {{@base}}assets/img/team-pratham-srivastava-384.webp 2x" width="120" height="120" loading="lazy" decoding="async" alt="Pratham Srivastava"></picture><strong>Pratham Srivastava</strong><span>{{team.progContrib}}</span></li>
@@ -335,6 +336,7 @@
           <li><a href="https://www.linkedin.com/company/workguardai" rel="noopener" target="_blank">LinkedIn</a></li>
           <li><a href="https://www.instagram.com/workguardai/" rel="noopener" target="_blank">Instagram @workguardai</a></li>
           <li><a href="{{@newsPage}}">{{nav.news}}</a></li>
+          <li><a href="{{@founderPage}}">{{fd.footer}}</a></li>
           <li><a href="{{@press}}">{{press.link}}</a></li>
           <li><a href="{{@conceptPage}}">{{vis.chip}}</a></li>
           <li><a href="{{@privacy}}">{{privacy.link}}</a></li>
