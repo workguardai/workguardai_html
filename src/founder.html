@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{fd.title}}</title>
+<meta name="description" content="{{fd.metaDesc}}">
+{{@robots}}
+{{@og}}
+{{@jsonld}}
+<meta name="theme-color" content="#0E0B2B">
+<link rel="icon" href="{{@base}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="{{@base}}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="{{@base}}assets/img/favicon-48.png">
+<link rel="apple-touch-icon" href="{{@base}}assets/img/apple-touch-icon.png">
+<link rel="canonical" href="{{@canonical}}">
+{{@alternates}}
+<link rel="preload" href="{{@base}}assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{@base}}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{@base}}assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="{{@home}}" aria-label="{{home}}"><i aria-hidden="true"></i>WorkGuardAI</a>
+    <div class="header-end">
+      <nav class="lang" aria-label="{{nav.language}}">
+{{@langnav}}
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="{{@home}}#contact">{{home.book}}</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="news-page press founder">
+  <div class="container">
+    <p class="sec-index mono">{{press.founderH}}</p>
+    <div class="founder-head">
+      <picture><source type="image/avif" srcset="{{@base}}assets/img/team-endrit-kola-192.avif 1x, {{@base}}assets/img/team-endrit-kola-384.avif 2x"><img src="{{@base}}assets/img/team-endrit-kola-192.webp" srcset="{{@base}}assets/img/team-endrit-kola-192.webp 1x, {{@base}}assets/img/team-endrit-kola-384.webp 2x" width="160" height="160" decoding="async" alt="Endrit Kola"></picture>
+      <div>
+        <h1>Endrit Kola</h1>
+        <p class="founder-role">{{fd.role}}</p>
+      </div>
+    </div>
+
+    <p class="founder-lead">{{fd.p1}}</p>
+    <p>{{fd.p2}}</p>
+    <p>{{fd.p3}}</p>
+    <p>{{fd.p4}}</p>
+    <p>{{fd.p5}}</p>
+
+    <h2>{{fd.factsH}}</h2>
+    <dl class="press-facts">
+      <div><dt>{{fd.fBorn}}</dt><dd>{{fd.fBornV}}</dd></div>
+      <div><dt>{{fd.fGrew}}</dt><dd>{{fd.fGrewV}}</dd></div>
+      <div><dt>{{fd.fEdu}}</dt><dd>{{fd.fEduV}}</dd></div>
+      <div><dt>{{fd.fBased}}</dt><dd>Barcelona, Madrid, Helsinki</dd></div>
+      <div><dt>{{press.fCompany}}</dt><dd>WorkGuardAI Ab · {{press.fFoundedV}}</dd></div>
+    </dl>
+
+    <h2>{{fd.linksH}}</h2>
+    <ul class="founder-links">
+      <li><a href="https://www.linkedin.com/in/endritkola/" rel="noopener me" target="_blank">{{fd.lLinkedin}}<span class="visually-hidden"> {{newtab}}</span></a></li>
+      <li><a href="https://www.linkedin.com/company/workguardai" rel="noopener" target="_blank">{{fd.lCompany}}<span class="visually-hidden"> {{newtab}}</span></a></li>
+      <li><a href="https://pitchbob.io/secretseeds/revolutionizing-the-construction-industry-how-workguardai-is-leading-the-ai-driven-transformation" rel="noopener" target="_blank">{{fd.lPitchbob}}<span class="visually-hidden"> {{newtab}}</span></a></li>
+      <li><a href="{{@press}}">{{press.link}}</a></li>
+    </ul>
+
+    <h2>{{press.contactH}}</h2>
+    <p>Endrit Kola · <a href="mailto:ek@workguardai.com">ek@workguardai.com</a></p>
+    <p class="article-cta"><a class="link-arrow" href="{{@home}}#contact">{{home.book}} <span aria-hidden="true">→</span></a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-base mono" style="margin-top:0"><span>© 2026 WorkGuardAI</span><span>{{footer.base}}</span></div>
+  </div>
+</footer>
+<script src="{{@base}}assets/js/site.js" defer></script>
+</body>
+</html>

@@ -906,3 +906,13 @@ h1, h2, h3 { font-weight: 700; }
 @keyframes x-draw { from { stroke-dashoffset: 900; } }
 @keyframes x-float { 50% { transform: translateY(-8px); } }
 @keyframes x-pulse { from { transform: scale(1); opacity: .8; } to { transform: scale(3); opacity: 0; } }
+
+/* Founder page */
+.founder-head { display: flex; align-items: center; gap: var(--s-5); margin-bottom: var(--s-6); }
+.founder-head img { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 4px var(--bg), 0 0 0 5px var(--line-strong); }
+@media (min-width: 560px) { .founder-head img { width: 160px; height: 160px; } }
+.founder-head h1 { margin: 0; }
+.founder-role { margin-top: var(--s-2); font: 500 .8125rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-3); }
+.founder .founder-lead { font-size: var(--fs-lead); color: var(--ink); }
+.founder-links { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+.x-team li a + a { margin-top: 0; }
