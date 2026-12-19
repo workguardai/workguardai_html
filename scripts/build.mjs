@@ -93,7 +93,7 @@ for (const item of news) {
 
 // A video may only be published once its details are filled in.
 for (const v of videos) {
-  const empty = ['id', 'title', 'channel', 'uploadDate'].filter((k) => !v[k]);
+  const empty = ['id', 'title', 'kind', 'coverTitle', 'channel', 'uploadDate'].filter((k) => !v[k]);
   for (const lang of LANGS) {
     if (!v.description?.[lang]) empty.push(`description.${lang}`);
     if (v.pressNote && !v.pressNote[lang]) empty.push(`pressNote.${lang}`);
@@ -133,20 +133,30 @@ const watchUrl = (v) => `https://www.youtube.com/watch?v=${v.id}`;
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 // The event date if known (only the year until it is confirmed), otherwise the publish date.
 const videoDate = (v, lang) => (!v.eventDate ? formatDate(lang, v.uploadDate) : v.eventDateConfirmed ? formatDate(lang, v.eventDate) : v.eventDate.slice(0, 4));
-const videoCard = (v, lang, t, onPress) => `      <article class="video-card">
+// Cover art per kind of video, all from this site: a portrait for the podcast, a drawing of connected devices for the panel.
+const coverArt = {
+  podcast: (base) => `<picture><source type="image/avif" srcset="${base}assets/img/cover-podcast-400.avif 400w, ${base}assets/img/cover-podcast-760.avif 760w" sizes="(min-width: 720px) 370px, 56vw"><img src="${base}assets/img/cover-podcast-400.webp" srcset="${base}assets/img/cover-podcast-400.webp 400w, ${base}assets/img/cover-podcast-760.webp 760w" sizes="(min-width: 720px) 370px, 56vw" width="760" height="760" loading="lazy" decoding="async" alt=""></picture>`,
+  panel: () => `<svg viewBox="0 0 360 360" width="360" height="360"><g class="net-lines"><path d="M180 180L76 92M180 180L190 48M180 180L300 104M180 180L318 228M180 180L232 316M180 180L104 290M180 180L44 196M76 92L190 48L300 104L318 228L232 316L104 290L44 196Z"/></g><circle class="net-ring" cx="180" cy="180" r="62"/><g class="net-nodes"><circle cx="76" cy="92" r="11"/><circle cx="190" cy="48" r="8"/><circle cx="300" cy="104" r="13"/><circle cx="318" cy="228" r="8"/><circle cx="232" cy="316" r="11"/><circle cx="104" cy="290" r="8"/><circle cx="44" cy="196" r="9"/></g><path class="net-lock" d="M164 172v-12a16 16 0 0 1 32 0v12"/><rect class="net-body" x="154" y="172" width="52" height="40" rx="9"/><circle class="net-key" cx="180" cy="192" r="5"/></svg>`,
+};
+const videoCard = (v, lang, t, onPress, base) => `      <article class="video-card">
         <div class="video-frame">
+          <div class="video-cover video-cover-${esc(v.kind)}" aria-hidden="true">
+            <div class="video-art">${coverArt[v.kind](base)}</div>
+            <p class="video-kind mono">${esc(text(t, `media.kind.${v.kind}`))}</p>
+            <p class="video-title">${esc(v.coverTitle)}</p>
+            <span class="video-wait"></span>
+          </div>
           <button type="button" class="video-play" data-embed="${esc(embedUrl(v))}" data-title="${esc(v.title)} (YouTube)" aria-label="${esc(`${text(t, 'media.play')}: ${v.title}`)}">
-            <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20l20 12-20 12z"/></svg>
-            <span>${esc(text(t, 'media.note'))}</span>
+            <span class="video-pill"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>${esc(text(t, 'media.play'))}</span>
           </button>
         </div>
-        <h3>${esc(v.title)}</h3>
+        <h3 class="visually-hidden">${esc(v.title)}</h3>
         <p class="video-meta mono">${esc(videoDate(v, lang))} · ${esc(v.channel)}</p>
         <p>${esc(v.description[lang])}</p>${onPress && v.pressNote ? `
         <p class="video-note">${esc(v.pressNote[lang])}</p>` : ''}
         <p><a href="${esc(`${watchUrl(v)}&t=${v.start}s`)}" rel="noopener" target="_blank">${esc(text(t, 'media.watch').replace('{time}', clock(v.start)))}<span class="visually-hidden">: ${esc(v.title)} ${esc(text(t, 'newtab'))}</span></a></p>
       </article>`;
-const videoCards = (lang, t, onPress) => `    <div class="video-list">\n${videos.map((v) => videoCard(v, lang, t, onPress)).join('\n')}\n    </div>`;
+const videoCards = (lang, t, onPress, base) => `    <div class="video-list">\n${videos.map((v) => videoCard(v, lang, t, onPress, base)).join('\n')}\n    </div>\n    <p class="video-note">${esc(text(t, 'media.note'))}</p>`;
 const videoSchema = (v, lang) => ({
   '@type': 'VideoObject', '@id': `${watchUrl(v)}#video`, name: v.title, description: v.description[lang],
   thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, uploadDate: v.uploadDate, embedUrl: embedUrl(v), contentUrl: watchUrl(v), mentions: { "@id": PERSON_ID },
@@ -260,8 +270,8 @@ for (const lang of LANGS) {
       founderPage: `${base}${pathOf(lang)}founder/`,
       cssV: assetVersion.css,
       jsV: assetVersion.js,
-      videoCards: videoCards(lang, t, false),
-      videoCardsPress: videoCards(lang, t, true),
+      videoCards: videoCards(lang, t, false, base),
+      videoCardsPress: videoCards(lang, t, true, base),
       jsonld: jsonLd([...(hasVideos ? videos.map((v) => videoSchema(v, lang)) : []), ...(profile ? [{ "@type": "ProfilePage", url: urlOf(lang, slug), inLanguage: lang, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : [])]),
       // The hero's second button appears once site.config.json has a deck link.
       deckButton: config.deckUrl ? `<a class="btn btn-ghost" href="${esc(config.deckUrl)}">${esc(text(t, 'home.deck'))}</a>` : '',

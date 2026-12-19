@@ -229,6 +229,7 @@ document.querySelectorAll('.video-play').forEach((button) => {
     frame.allowFullscreen = true;
     frame.referrerPolicy = 'strict-origin-when-cross-origin';
     frame.src = `${button.dataset.embed}&autoplay=1`;
+    button.parentElement.classList.add('is-loading'); // the cover stays visible until the player paints over it
     button.replaceWith(frame);
     frame.focus();
   });
