@@ -3,6 +3,7 @@
 //   xx  -> the same under xx/
 // News, articles and upcoming events all come from src/news.json.
 // Run: node scripts/build.mjs
+import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const config = JSON.parse(await readFile('site.config.json', 'utf8'));
@@ -26,6 +27,9 @@ const dicts = {};
 for (const lang of LANGS) dicts[lang] = JSON.parse(await readFile(`src/i18n/${lang}.json`, 'utf8'));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+// A short fingerprint of a file, added to its address (site.css?v=...), so browsers never mix a new page with old styles or scripts.
+const fingerprint = async (file) => createHash('sha256').update(await readFile(file)).digest('hex').slice(0, 8);
+const assetVersion = { css: await fingerprint('assets/css/site.css'), js: await fingerprint('assets/js/site.js') };
 const pathOf = (lang) => (lang === 'en' ? '' : `${lang}/`);
 // A translation stays out of search engines until a native speaker has reviewed it.
 const indexable = (lang) => (dicts[lang]._meta?.status ?? 'source') !== 'needs native review';
@@ -52,7 +56,7 @@ const schemaGraph = [
     alternateName: "Endrit Cola", // misspelling used in some event and video listings
     jobTitle: "Founder & CEO", worksFor: { "@id": ORG_ID }, url: `${config.baseUrl}/founder/`,
     image: `${config.baseUrl}/assets/img/team-endrit-kola-384.webp`, description: dicts.en["fd.metaDesc"],
-    birthPlace: { "@type": "Place", name: "Fushë-Arrëz, Mirditë, Albania", address: { "@type": "PostalAddress", addressLocality: "Fushë-Arrëz", addressRegion: "Mirditë", addressCountry: "AL" } },
+    birthPlace: { "@type": "Place", name: "Fushë-Arrëz, Albania", address: { "@type": "PostalAddress", addressLocality: "Fushë-Arrëz", addressCountry: "AL" } },
     nationality: [{ "@type": "Country", name: "Albania" }, { "@type": "Country", name: "Denmark" }],
     alumniOf: { "@type": "CollegeOrUniversity", name: "Aarhus University", sameAs: "https://en.wikipedia.org/wiki/Aarhus_University" },
     hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: dicts.en["fd.fEduV"] },
@@ -132,7 +136,7 @@ const videoDate = (v, lang) => (!v.eventDate ? formatDate(lang, v.uploadDate) : 
 const videoCard = (v, lang, t, onPress) => `      <article class="video-card">
         <div class="video-frame">
           <button type="button" class="video-play" data-embed="${esc(embedUrl(v))}" data-title="${esc(v.title)} (YouTube)" aria-label="${esc(`${text(t, 'media.play')}: ${v.title}`)}">
-            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20l20 12-20 12z"/></svg>
+            <svg viewBox="0 0 64 64" width="72" height="72" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20l20 12-20 12z"/></svg>
             <span>${esc(text(t, 'media.note'))}</span>
           </button>
         </div>
@@ -254,6 +258,8 @@ for (const lang of LANGS) {
       press: `${base}${pathOf(lang)}press/`,
       conceptPage: `${base}${pathOf(lang)}concept/`,
       founderPage: `${base}${pathOf(lang)}founder/`,
+      cssV: assetVersion.css,
+      jsV: assetVersion.js,
       videoCards: videoCards(lang, t, false),
       videoCardsPress: videoCards(lang, t, true),
       jsonld: jsonLd([...(hasVideos ? videos.map((v) => videoSchema(v, lang)) : []), ...(profile ? [{ "@type": "ProfilePage", url: urlOf(lang, slug), inLanguage: lang, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : [])]),
