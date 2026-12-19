@@ -49,6 +49,7 @@ const schemaGraph = [
   },
   {
     "@type": "Person", "@id": PERSON_ID, name: "Endrit Kola", givenName: "Endrit", familyName: "Kola",
+    alternateName: "Endrit Cola", // misspelling used in some event and video listings
     jobTitle: "Founder & CEO", worksFor: { "@id": ORG_ID }, url: `${config.baseUrl}/founder/`,
     image: `${config.baseUrl}/assets/img/team-endrit-kola-384.webp`, description: dicts.en["fd.metaDesc"],
     birthPlace: { "@type": "Place", name: "Fushë-Arrëz, Mirditë, Albania", address: { "@type": "PostalAddress", addressLocality: "Fushë-Arrëz", addressRegion: "Mirditë", addressCountry: "AL" } },
@@ -56,10 +57,12 @@ const schemaGraph = [
     alumniOf: { "@type": "CollegeOrUniversity", name: "Aarhus University", sameAs: "https://en.wikipedia.org/wiki/Aarhus_University" },
     hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: dicts.en["fd.fEduV"] },
     knowsLanguage: ["English", "Danish", "Albanian", "Spanish"],
+    homeLocation: { "@type": "Place", name: "Barcelona, Spain" },
     workLocation: ["Barcelona, Spain", "Madrid, Spain", "Helsinki, Finland"].map((name) => ({ "@type": "Place", name })),
     knowsAbout: ["Construction technology", "Computer vision", "IoT sensors", "International business"],
-    sameAs: ["https://www.linkedin.com/in/endritkola/", "https://x.com/endritkola", "https://infrax.live", "https://www.linkedin.com/company/workguardai"],
+    sameAs: ["https://www.linkedin.com/in/endritkola/", "https://x.com/endritkola"],
   },
+  { "@type": "Organization", "@id": "https://infrax.live/#organization", name: "InfraX", url: "https://infrax.live", founder: { "@id": PERSON_ID } },
   { "@type": "WebSite", "@id": WEBSITE_ID, name: "WorkGuardAI", url: `${config.baseUrl}/`, publisher: { "@id": ORG_ID }, inLanguage: config.languages },
 ];
 const jsonLd = (extra) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [...schemaGraph, ...extra] }).replace(/</g, "\\u003c")}</script>`;
@@ -140,7 +143,7 @@ const videoCard = (v, lang, t, onPress) => `      <article class="video-card">
 const videoCards = (lang, t, onPress) => `    <div class="video-list">\n${videos.map((v) => videoCard(v, lang, t, onPress)).join('\n')}\n    </div>`;
 const videoSchema = (v, lang) => ({
   '@type': 'VideoObject', '@id': `${watchUrl(v)}#video`, name: v.title, description: v.description[lang],
-  thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, uploadDate: v.uploadDate, embedUrl: embedUrl(v), contentUrl: watchUrl(v),
+  thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, uploadDate: v.uploadDate, embedUrl: embedUrl(v), contentUrl: watchUrl(v), mentions: { "@id": PERSON_ID },
 });
 
 const eventRow = (item, lang, home, t) => {

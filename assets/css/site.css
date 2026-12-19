@@ -935,3 +935,6 @@ h1, h2, h3 { font-weight: 700; }
 .video-card .video-meta, .video-card .video-note { color: var(--ink-3); }
 .video-card .video-note { font-size: var(--fs-small); }
 .media-all { margin-top: var(--s-5); }
+.founder h3 { font-size: 1.125rem; }
+.founder-links + h3 { margin-top: var(--s-5); }
+.founder h3 + .founder-links { margin-top: var(--s-3); }
