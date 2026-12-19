@@ -1,0 +1,41 @@
+{
+  "videos": [
+    {
+      "published": false,
+      "todo": "Fill in title, channel, uploadDate (YouTube publish date), eventDate and description in all five languages, then set published to true.",
+      "id": "6hP-cDMw-vw",
+      "start": 1797,
+      "title": "",
+      "channel": "",
+      "uploadDate": "",
+      "eventDate": "",
+      "eventDateConfirmed": false,
+      "description": { "en": "", "sq": "", "da": "", "fi": "", "es": "" }
+    },
+    {
+      "published": true,
+      "todo": "Confirm the event date. Until eventDateConfirmed is true, only the year is shown.",
+      "id": "uZmSTPWY8DE",
+      "start": 546,
+      "title": "Panel: IoT Security and Privacy",
+      "channel": "MEFTVChannel",
+      "uploadDate": "2023-09-28",
+      "eventDate": "2023-09-07",
+      "eventDateConfirmed": false,
+      "description": {
+        "en": "Endrit joined a panel on security and privacy in IoT devices, alongside Arun Dehiri (Red Dawn Consulting), Jimmy Jones (Zariot), Sridhar Ramachandran (Somos) and Noah Rafalko (TSG Global). He was then EMEA Sales Manager at Wavely (Greenwave Systems).",
+        "sq": "Endriti mori pjesë në një panel për sigurinë dhe privatësinë e pajisjeve IoT, së bashku me Arun Dehiri (Red Dawn Consulting), Jimmy Jones (Zariot), Sridhar Ramachandran (Somos) dhe Noah Rafalko (TSG Global). Në atë kohë ai ishte EMEA Sales Manager në Wavely (Greenwave Systems).",
+        "da": "Endrit deltog i et panel om sikkerhed og privatliv i IoT-enheder sammen med Arun Dehiri (Red Dawn Consulting), Jimmy Jones (Zariot), Sridhar Ramachandran (Somos) og Noah Rafalko (TSG Global). Han var dengang EMEA Sales Manager hos Wavely (Greenwave Systems).",
+        "fi": "Endrit osallistui IoT-laitteiden tietoturvaa ja yksityisyyttä käsittelevään paneeliin yhdessä Arun Dehirin (Red Dawn Consulting), Jimmy Jonesin (Zariot), Sridhar Ramachandranin (Somos) ja Noah Rafalkon (TSG Global) kanssa. Hän oli tuolloin Wavelyn (Greenwave Systems) EMEA Sales Manager.",
+        "es": "Endrit participó en un panel sobre seguridad y privacidad en dispositivos IoT, junto a Arun Dehiri (Red Dawn Consulting), Jimmy Jones (Zariot), Sridhar Ramachandran (Somos) y Noah Rafalko (TSG Global). Entonces era EMEA Sales Manager en Wavely (Greenwave Systems)."
+      },
+      "pressNote": {
+        "en": "Listed in the video description as 'Endrit Cola'.",
+        "sq": "Në përshkrimin e videos emri shfaqet si 'Endrit Cola'.",
+        "da": "Står i videobeskrivelsen som 'Endrit Cola'.",
+        "fi": "Videon kuvauksessa nimi on muodossa 'Endrit Cola'.",
+        "es": "En la descripción del vídeo figura como 'Endrit Cola'."
+      }
+    }
+  ]
+}

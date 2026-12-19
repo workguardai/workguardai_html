@@ -290,7 +290,7 @@
   "upd.unsub": "Për t'u çregjistruar, përgjigjuni cilitdo email-i nga ne.",
   "upd.success": "Faleminderit. Do të na dëgjoni kur të ketë lajme.",
   "_TODO_legal_review": "The privacy keys below changed for the updates sign-up and the interest field. Needs legal review.",
-  "privacy.updated": "Përditësuar më: 2 nëntor 2026",
+  "privacy.updated": "Përditësuar më: 19 dhjetor 2026",
   "privacy.whyP2": "Nëse regjistroheni për të ndjekur përparimin tonë, e përdorim adresën tuaj të emailit për t'ju dërguar përditësime të herëpashershme. Baza ligjore është pëlqimi juaj (GDPR, neni 6(1)(a)). Mund ta tërhiqni në çdo kohë duke iu përgjigjur cilitdo email-i nga ne.",
   "privacy.keepP": "Çdo kërkesë e kopjojmë në regjistrat tanë dhe më pas e fshijmë nga Formspree. Nëse një kërkesë nuk çon në një pilot ose bashkëpunim tjetër, e fshijmë jo më vonë se 12 muaj pas kontaktit tonë të fundit. Regjistrimin për përditësime e ruajmë derisa të çregjistroheni dhe më pas e fshijmë.",
 
@@ -667,5 +667,11 @@
   "fd.companyV": "WorkGuardAI Ab · regjistruar më 30 korrik 2024, Finlandë",
   "fd.lX": "Endrit Kola në X",
   "fd.lInfrax": "InfraX",
-  "fd.photoAlt": "Endrit Kola, themelues dhe CEO i WorkGuardAI"
+  "fd.photoAlt": "Endrit Kola, themelues dhe CEO i WorkGuardAI",
+  "media.h": "Fjalime dhe media",
+  "media.all": "Shih të gjitha: media dhe fjalime",
+  "media.play": "Luaj videon",
+  "media.note": "Ngarkohet nga YouTube vetëm kur shtyp luaj",
+  "media.watch": "Shiko në YouTube, nga {time}",
+  "privacy.procYoutube": "YouTube (Google) ofron videot e fjalimeve në faqet e themeluesit dhe të medias. Asgjë nuk ngarkohet nga YouTube derisa të shtypni luaj. Pas kësaj, YouTube merr të dhëna teknike si adresa juaj IP dhe mund të ruajë të dhëna në shfletuesin tuaj."
 }

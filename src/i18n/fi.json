@@ -290,7 +290,7 @@
   "upd.unsub": "Voit perua tilauksen vastaamalla mihin tahansa viestiimme.",
   "upd.success": "Kiitos. Olemme yhteydessä, kun on uutisia.",
   "_TODO_legal_review": "The privacy keys below changed for the updates sign-up and the interest field. Needs legal review.",
-  "privacy.updated": "Päivitetty: 2.11.2026",
+  "privacy.updated": "Päivitetty: 19.12.2026",
   "privacy.whyP2": "Jos tilaat päivitykset edistymisestämme, käytämme sähköpostiosoitettasi satunnaisten päivitysten lähettämiseen. Käsittelyn oikeusperuste on suostumuksesi (tietosuoja-asetuksen 6 artiklan 1 kohdan a alakohta). Voit perua sen milloin tahansa vastaamalla mihin tahansa viestiimme.",
   "privacy.keepP": "Kopioimme jokaisen pyynnön omiin tietoihimme ja poistamme sen sitten Formspreesta. Jos pyyntö ei johda pilottiin tai muuhun yhteistyöhön, poistamme sen viimeistään 12 kuukauden kuluttua viimeisestä yhteydenotosta. Säilytämme päivitysten tilauksen, kunnes perut sen, ja poistamme sen sitten.",
 
@@ -667,5 +667,11 @@
   "fd.companyV": "WorkGuardAI Ab · rekisteröity 30.7.2024, Suomi",
   "fd.lX": "Endrit Kola X:ssä",
   "fd.lInfrax": "InfraX",
-  "fd.photoAlt": "Endrit Kola, WorkGuardAI:n perustaja ja toimitusjohtaja"
+  "fd.photoAlt": "Endrit Kola, WorkGuardAI:n perustaja ja toimitusjohtaja",
+  "media.h": "Puheenvuorot ja media",
+  "media.all": "Katso kaikki: media ja puheenvuorot",
+  "media.play": "Toista video",
+  "media.note": "Ladataan YouTubesta vasta, kun painat toista",
+  "media.watch": "Katso YouTubessa kohdasta {time}",
+  "privacy.procYoutube": "YouTube (Google) tarjoaa perustaja- ja mediasivujen videot. YouTubesta ei ladata mitään ennen kuin painat toista. Sen jälkeen YouTube saa teknisiä tietoja, kuten IP-osoitteesi, ja voi tallentaa tietoja selaimeesi."
 }

@@ -9,6 +9,7 @@ Static site served by GitHub Pages from `main` (`CNAME` → workguardai.com). No
 | `src/page.html` | The one page template. Text is `{{key}}`; build values are `{{@name}}`. |
 | `src/news.html`, `src/article.html`, `src/press.html` | Templates for the news list, one news article and the press page. |
 | `src/news.json` | News items and upcoming events. One entry per item, with text in all five languages. |
+| `src/media.json` | Talk videos, shown on the founder and press pages. A video with `published: false` is left out; once published, every field must be filled in. Only the year shows until `eventDateConfirmed` is true. |
 | `src/i18n/en.json` | English source text. |
 | `src/i18n/{sq,da,fi,es}.json` | Translations. `_meta.status` says whether a native speaker has reviewed it. |
 | `site.config.json` | Base URL, Formspree form ID, languages, `noindex` switch for the whole site. |

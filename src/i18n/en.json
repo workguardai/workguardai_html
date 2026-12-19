@@ -289,7 +289,7 @@
   "upd.unsub": "To unsubscribe, reply to any email from us.",
   "upd.success": "Thank you. You will hear from us when there is news.",
   "_TODO_legal_review": "The privacy keys below changed for the updates sign-up and the interest field. Needs legal review.",
-  "privacy.updated": "Last updated: 2 November 2026",
+  "privacy.updated": "Last updated: 19 December 2026",
   "privacy.whyP2": "If you sign up to follow our progress, we use your email address to send you occasional updates. The legal basis is your consent (GDPR Article 6(1)(a)). You can withdraw it at any time by replying to any email from us.",
   "privacy.keepP": "We copy each request into our own records and then delete it from Formspree. If a request does not lead to a pilot or other cooperation, we delete it no later than 12 months after our last contact. We keep an updates sign-up until you unsubscribe, and then delete it.",
 
@@ -659,5 +659,11 @@
   "fd.companyV": "WorkGuardAI Ab · registered 30 July 2024, Finland",
   "fd.lX": "Endrit Kola on X",
   "fd.lInfrax": "InfraX",
-  "fd.photoAlt": "Endrit Kola, founder and CEO of WorkGuardAI"
+  "fd.photoAlt": "Endrit Kola, founder and CEO of WorkGuardAI",
+  "media.h": "Talks and media",
+  "media.all": "See all press and speaking",
+  "media.play": "Play video",
+  "media.note": "Loads from YouTube only when you press play",
+  "media.watch": "Watch on YouTube, from {time}",
+  "privacy.procYoutube": "YouTube (Google) provides the talk videos on the founder and press pages. Nothing loads from YouTube until you press play. After that, YouTube receives technical data such as your IP address and may store data in your browser."
 }

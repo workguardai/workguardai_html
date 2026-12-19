@@ -290,7 +290,7 @@
   "upd.unsub": "Para darse de baja, responda a cualquier correo nuestro.",
   "upd.success": "Gracias. Le escribiremos cuando haya novedades.",
   "_TODO_legal_review": "The privacy keys below changed for the updates sign-up and the interest field. Needs legal review.",
-  "privacy.updated": "Última actualización: 2 de noviembre de 2026",
+  "privacy.updated": "Última actualización: 19 de diciembre de 2026",
   "privacy.whyP2": "Si se suscribe para seguir nuestro progreso, usamos su dirección de correo para enviarle novedades ocasionales. La base jurídica es su consentimiento (artículo 6.1.a del RGPD). Puede retirarlo en cualquier momento respondiendo a cualquier correo nuestro.",
   "privacy.keepP": "Copiamos cada solicitud en nuestros propios registros y después la eliminamos de Formspree. Si una solicitud no da lugar a un piloto u otra colaboración, la eliminamos como máximo 12 meses después de nuestro último contacto. Conservamos la suscripción a las novedades hasta que se dé de baja y después la eliminamos.",
 
@@ -667,5 +667,11 @@
   "fd.companyV": "WorkGuardAI Ab · registrada el 30 de julio de 2024, Finlandia",
   "fd.lX": "Endrit Kola en X",
   "fd.lInfrax": "InfraX",
-  "fd.photoAlt": "Endrit Kola, fundador y CEO de WorkGuardAI"
+  "fd.photoAlt": "Endrit Kola, fundador y CEO de WorkGuardAI",
+  "media.h": "Charlas y medios",
+  "media.all": "Ver todo: prensa y charlas",
+  "media.play": "Reproducir vídeo",
+  "media.note": "Se carga desde YouTube solo al pulsar reproducir",
+  "media.watch": "Ver en YouTube, desde {time}",
+  "privacy.procYoutube": "YouTube (Google) proporciona los vídeos de las páginas del fundador y de prensa. No se carga nada de YouTube hasta que pulsas reproducir. Después, YouTube recibe datos técnicos como tu dirección IP y puede guardar datos en tu navegador."
 }

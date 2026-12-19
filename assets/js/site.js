@@ -218,3 +218,18 @@ if (navigator.share) {
   dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
   dialog.addEventListener('close', () => { if (opener) opener.focus(); });
 })();
+
+// Talk videos: nothing loads from YouTube until someone presses play.
+document.querySelectorAll('.video-play').forEach((button) => {
+  button.addEventListener('click', () => {
+    const frame = document.createElement('iframe');
+    frame.title = button.dataset.title;
+    frame.loading = 'lazy';
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.allowFullscreen = true;
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    frame.src = `${button.dataset.embed}&autoplay=1`;
+    button.replaceWith(frame);
+    frame.focus();
+  });
+});
