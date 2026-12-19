@@ -89,7 +89,7 @@ for (const item of news) {
 
 // A video may only be published once its details are filled in.
 for (const v of videos) {
-  const empty = ['id', 'title', 'channel', 'uploadDate', 'eventDate'].filter((k) => !v[k]);
+  const empty = ['id', 'title', 'channel', 'uploadDate'].filter((k) => !v[k]);
   for (const lang of LANGS) {
     if (!v.description?.[lang]) empty.push(`description.${lang}`);
     if (v.pressNote && !v.pressNote[lang]) empty.push(`pressNote.${lang}`);
@@ -127,6 +127,8 @@ const shareLinks = (url, title, t) => {
 const embedUrl = (v) => `https://www.youtube-nocookie.com/embed/${v.id}?start=${v.start}`;
 const watchUrl = (v) => `https://www.youtube.com/watch?v=${v.id}`;
 const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+// The event date if known (only the year until it is confirmed), otherwise the publish date.
+const videoDate = (v, lang) => (!v.eventDate ? formatDate(lang, v.uploadDate) : v.eventDateConfirmed ? formatDate(lang, v.eventDate) : v.eventDate.slice(0, 4));
 const videoCard = (v, lang, t, onPress) => `      <article class="video-card">
         <div class="video-frame">
           <button type="button" class="video-play" data-embed="${esc(embedUrl(v))}" data-title="${esc(v.title)} (YouTube)" aria-label="${esc(`${text(t, 'media.play')}: ${v.title}`)}">
@@ -135,7 +137,7 @@ const videoCard = (v, lang, t, onPress) => `      <article class="video-card">
           </button>
         </div>
         <h3>${esc(v.title)}</h3>
-        <p class="video-meta mono">${esc(v.eventDateConfirmed ? formatDate(lang, v.eventDate) : v.eventDate.slice(0, 4))} · ${esc(v.channel)}</p>
+        <p class="video-meta mono">${esc(videoDate(v, lang))} · ${esc(v.channel)}</p>
         <p>${esc(v.description[lang])}</p>${onPress && v.pressNote ? `
         <p class="video-note">${esc(v.pressNote[lang])}</p>` : ''}
         <p><a href="${esc(`${watchUrl(v)}&t=${v.start}s`)}" rel="noopener" target="_blank">${esc(text(t, 'media.watch').replace('{time}', clock(v.start)))}<span class="visually-hidden">: ${esc(v.title)} ${esc(text(t, 'newtab'))}</span></a></p>

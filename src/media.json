@@ -1,16 +1,22 @@
 {
   "videos": [
     {
-      "published": false,
-      "todo": "Fill in title, channel, uploadDate (YouTube publish date), eventDate and description in all five languages, then set published to true.",
+      "published": true,
+      "source": "Details from the YouTube page. Recording date unknown, so the publish date is shown.",
       "id": "6hP-cDMw-vw",
       "start": 1797,
-      "title": "",
-      "channel": "",
-      "uploadDate": "",
+      "title": "Endrit Kola – What Successful SaaS Startups Do Differently | WorkGuardAI Podcast",
+      "channel": "Echo Hive",
+      "uploadDate": "2025-09-17",
       "eventDate": "",
       "eventDateConfirmed": false,
-      "description": { "en": "", "sq": "", "da": "", "fi": "", "es": "" }
+      "description": {
+        "en": "In this episode of the WorkGuardAI Podcast, Endrit talks about what sets successful SaaS startups apart: building resilient teams, scaling efficiently and driving innovation.",
+        "sq": "Në këtë episod të WorkGuardAI Podcast, Endriti flet për atë që i dallon startupet e suksesshme SaaS: ndërtimi i ekipeve të qëndrueshme, rritja me efikasitet dhe nxitja e inovacionit.",
+        "da": "I dette afsnit af WorkGuardAI Podcast fortæller Endrit om, hvad der adskiller succesfulde SaaS-startups fra andre: at opbygge robuste teams, skalere effektivt og drive innovation.",
+        "fi": "Tässä WorkGuardAI Podcastin jaksossa Endrit kertoo, mikä erottaa menestyvät SaaS-startupit muista: kestävien tiimien rakentaminen, tehokas skaalautuminen ja innovaatioiden edistäminen.",
+        "es": "En este episodio del WorkGuardAI Podcast, Endrit habla de lo que distingue a las startups SaaS de éxito: crear equipos resilientes, escalar con eficiencia e impulsar la innovación."
+      }
     },
     {
       "published": true,
