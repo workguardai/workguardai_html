@@ -652,7 +652,6 @@
   "fd.teamLink": "Stifterens historie",
   "fd.footer": "Stifter",
 
-  "_TODO_native_review_9": "Founder page update (Dec 2026): keys below, plus fd.title and fd.metaDesc, are new and need a native speaker.",
   "fd.career": "Endrit er også stifter af InfraX, en række netværksarrangementer for bygge- og infrastrukturbranchen, med tre arrangementer indtil nu i Finland og Spanien og over 100 deltagere. Før han stiftede WorkGuardAI, arbejdede han mere end 8 år med B2B-salg til større virksomheder i EMEA, blandt andet som EMEA Sales Manager hos Wavely (Greenwave Systems), og lukkede aftaler for over 1,2 mio. euro.",
   "fd.statusH": "Status",
   "fd.status": "WorkGuardAI er på prototypestadiet, har endnu ingen omsætning og søger en første felttest på en aktiv byggeplads.",
@@ -679,5 +678,7 @@
   "fd.fAlsoV": "Endrit Cola (en fejlstavning af Kola i nogle event- og videobeskrivelser)",
   "fd.lInstagram": "WorkGuardAI på Instagram",
   "media.kind.podcast": "Podcast",
-  "media.kind.panel": "Paneldebat"
+  "media.kind.panel": "Paneldebat",
+  "fd.lCrunchbase": "Endrit Kola på Crunchbase",
+  "fd.lCrunchbaseCo": "WorkGuardAI på Crunchbase"
 }
