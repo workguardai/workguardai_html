@@ -14,14 +14,14 @@
     },
     {
       "published": true,
-      "todo": "Confirm the event date. Until eventDateConfirmed is true, only the year is shown.",
+      "source": "Event date and speakers: https://mobileecosystemforum.com/events/connects-mobile-iot/",
       "id": "uZmSTPWY8DE",
       "start": 546,
       "title": "Panel: IoT Security and Privacy",
       "channel": "MEFTVChannel",
       "uploadDate": "2023-09-28",
       "eventDate": "2023-09-07",
-      "eventDateConfirmed": false,
+      "eventDateConfirmed": true,
       "description": {
         "en": "Endrit joined a panel on security and privacy in IoT devices, alongside Arun Dehiri (Red Dawn Consulting), Jimmy Jones (Zariot), Sridhar Ramachandran (Somos) and Noah Rafalko (TSG Global). He was then EMEA Sales Manager at Wavely (Greenwave Systems).",
         "sq": "Endriti mori pjesë në një panel për sigurinë dhe privatësinë e pajisjeve IoT, së bashku me Arun Dehiri (Red Dawn Consulting), Jimmy Jones (Zariot), Sridhar Ramachandran (Somos) dhe Noah Rafalko (TSG Global). Në atë kohë ai ishte EMEA Sales Manager në Wavely (Greenwave Systems).",
