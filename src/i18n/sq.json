@@ -652,7 +652,6 @@
   "fd.teamLink": "Historia e themeluesit",
   "fd.footer": "Themeluesi",
 
-  "_TODO_native_review_9": "Founder page update (Dec 2026): keys below, plus fd.title and fd.metaDesc, are new and need a native speaker.",
   "fd.career": "Endriti është gjithashtu themelues i InfraX, një seri eventesh rrjetëzimi për botën e ndërtimit dhe infrastrukturës, me tri evente deri tani në Finlandë dhe Spanjë dhe mbi 100 pjesëmarrës. Para se të themelonte WorkGuardAI, ai punoi mbi 8 vjet në shitje B2B për kompani të mëdha në rajonin EMEA, përfshirë si EMEA Sales Manager në Wavely (Greenwave Systems), duke mbyllur marrëveshje me vlerë mbi 1,2 milionë euro.",
   "fd.statusH": "Statusi",
   "fd.status": "WorkGuardAI është në fazë prototipi, ende pa të ardhura, dhe kërkon një test të parë në një kantier aktiv.",
@@ -679,5 +678,7 @@
   "fd.fAlsoV": "Endrit Cola (gabim drejtshkrimor i mbiemrit Kola në disa lista eventesh dhe videosh)",
   "fd.lInstagram": "WorkGuardAI në Instagram",
   "media.kind.podcast": "Podcast",
-  "media.kind.panel": "Panel"
+  "media.kind.panel": "Panel",
+  "fd.lCrunchbase": "Endrit Kola në Crunchbase",
+  "fd.lCrunchbaseCo": "WorkGuardAI në Crunchbase"
 }

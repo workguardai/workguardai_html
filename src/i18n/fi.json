@@ -679,5 +679,7 @@
   "fd.fAlsoV": "Endrit Cola (Kola-nimen kirjoitusvirhe joissakin tapahtuma- ja videotiedoissa)",
   "fd.lInstagram": "WorkGuardAI Instagramissa",
   "media.kind.podcast": "Podcast",
-  "media.kind.panel": "Paneeli"
+  "media.kind.panel": "Paneeli",
+  "fd.lCrunchbase": "Endrit Kola Crunchbasessa",
+  "fd.lCrunchbaseCo": "WorkGuardAI Crunchbasessa"
 }

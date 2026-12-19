@@ -49,7 +49,7 @@ const schemaGraph = [
     address: { "@type": "PostalAddress", addressLocality: "Espoo", addressCountry: "FI" },
     identifier: { "@type": "PropertyValue", propertyID: "Finnish Business ID (Y-tunnus)", value: "3465002-8" },
     founder: { "@id": PERSON_ID },
-    sameAs: ["https://www.linkedin.com/company/workguardai", "https://www.instagram.com/workguardai/"],
+    sameAs: ["https://www.linkedin.com/company/workguardai", "https://www.instagram.com/workguardai/", "https://www.crunchbase.com/organization/workguardai"],
   },
   {
     "@type": "Person", "@id": PERSON_ID, name: "Endrit Kola", givenName: "Endrit", familyName: "Kola",
@@ -64,7 +64,7 @@ const schemaGraph = [
     homeLocation: { "@type": "Place", name: "Barcelona, Spain" },
     workLocation: ["Barcelona, Spain", "Madrid, Spain", "Helsinki, Finland"].map((name) => ({ "@type": "Place", name })),
     knowsAbout: ["Construction technology", "Computer vision", "IoT sensors", "International business"],
-    sameAs: ["https://www.linkedin.com/in/endritkola/", "https://x.com/endritkola"],
+    sameAs: ["https://www.linkedin.com/in/endritkola/", "https://x.com/endritkola", "https://www.crunchbase.com/person/endrit-kola-88ad"],
   },
   { "@type": "Organization", "@id": "https://infrax.live/#organization", name: "InfraX", url: "https://infrax.live", founder: { "@id": PERSON_ID } },
   { "@type": "WebSite", "@id": WEBSITE_ID, name: "WorkGuardAI", url: `${config.baseUrl}/`, publisher: { "@id": ORG_ID }, inLanguage: config.languages },
