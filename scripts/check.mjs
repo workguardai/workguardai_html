@@ -38,6 +38,17 @@ for (const page of pages) {
   if (/<!-- TODO/.test(html)) fail(`${page}: review note left in the public page`);
   if (!/property="og:image"/.test(html)) fail(`${page}: no Open Graph image`);
 
+  // Nothing may load from YouTube before a click, and the structured data must be valid JSON.
+  if (/<iframe/i.test(html) || /\s(?:src|srcset)="[^"]*(?:youtube|ytimg)/i.test(html)) fail(`${page}: loads from YouTube without a click`);
+  for (const [, json] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+    try {
+      for (const node of JSON.parse(json)['@graph']) {
+        if (node['@type'] !== 'VideoObject') continue;
+        for (const key of ['name', 'description', 'thumbnailUrl', 'uploadDate', 'embedUrl', 'contentUrl']) if (!node[key]) fail(`${page}: VideoObject without ${key}`);
+      }
+    } catch { fail(`${page}: invalid JSON-LD`); }
+  }
+
   // Local links and images must exist.
   for (const [, url] of html.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
     if (/^(https?:|mailto:|data:)/.test(url)) continue;

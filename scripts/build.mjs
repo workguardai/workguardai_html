@@ -7,14 +7,15 @@ import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const config = JSON.parse(await readFile('site.config.json', 'utf8'));
 const news = JSON.parse(await readFile('src/news.json', 'utf8')).items.sort((a, b) => b.date.localeCompare(a.date));
+const videos = JSON.parse(await readFile('src/media.json', 'utf8')).videos.filter((v) => v.published);
 const articleTemplate = await readFile('src/article.html', 'utf8');
 const PAGES = [
   { template: await readFile('src/page.html', 'utf8'), slug: '', title: 'meta.title', description: 'meta.description' },
   { template: await readFile('src/privacy.html', 'utf8'), slug: 'privacy/', title: 'privacy.title', description: 'privacy.metaDesc' },
   { template: await readFile('src/news.html', 'utf8'), slug: 'news/', title: 'news.title', description: 'news.metaDesc' },
-  { template: await readFile('src/press.html', 'utf8'), slug: 'press/', title: 'press.title', description: 'press.metaDesc' },
+  { template: await readFile('src/press.html', 'utf8'), slug: 'press/', title: 'press.title', description: 'press.metaDesc', videos: true },
   { template: await readFile('src/concept.html', 'utf8'), slug: 'concept/', title: 'cp.title', description: 'cp.metaDesc' },
-  { template: await readFile('src/founder.html', 'utf8'), slug: 'founder/', title: 'fd.title', description: 'fd.metaDesc', profile: true },
+  { template: await readFile('src/founder.html', 'utf8'), slug: 'founder/', title: 'fd.title', description: 'fd.metaDesc', profile: true, videos: true },
   ...news.filter((n) => n.article).map((item) => ({ template: articleTemplate, slug: `news/${item.id}/`, item })),
 ];
 const LANGS = config.languages;
@@ -40,7 +41,7 @@ const schemaGraph = [
     "@type": "Organization", "@id": ORG_ID, name: "WorkGuardAI", legalName: "WorkGuardAI Ab", url: `${config.baseUrl}/`,
     logo: { "@type": "ImageObject", url: `${config.baseUrl}/assets/img/apple-touch-icon.png`, width: 180, height: 180 },
     description: dicts.en["meta.description"], email: "ek@workguardai.com",
-    foundingDate: "2024", foundingLocation: { "@type": "Place", name: "Finland" },
+    foundingDate: "2024-07-30", foundingLocation: { "@type": "Place", name: "Finland" },
     address: { "@type": "PostalAddress", addressLocality: "Espoo", addressCountry: "FI" },
     identifier: { "@type": "PropertyValue", propertyID: "Finnish Business ID (Y-tunnus)", value: "3465002-8" },
     founder: { "@id": PERSON_ID },
@@ -48,15 +49,20 @@ const schemaGraph = [
   },
   {
     "@type": "Person", "@id": PERSON_ID, name: "Endrit Kola", givenName: "Endrit", familyName: "Kola",
+    alternateName: "Endrit Cola", // misspelling used in some event and video listings
     jobTitle: "Founder & CEO", worksFor: { "@id": ORG_ID }, url: `${config.baseUrl}/founder/`,
     image: `${config.baseUrl}/assets/img/team-endrit-kola-384.webp`, description: dicts.en["fd.metaDesc"],
     birthPlace: { "@type": "Place", name: "Fushë-Arrëz, Mirditë, Albania", address: { "@type": "PostalAddress", addressLocality: "Fushë-Arrëz", addressRegion: "Mirditë", addressCountry: "AL" } },
     nationality: [{ "@type": "Country", name: "Albania" }, { "@type": "Country", name: "Denmark" }],
     alumniOf: { "@type": "CollegeOrUniversity", name: "Aarhus University", sameAs: "https://en.wikipedia.org/wiki/Aarhus_University" },
+    hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: dicts.en["fd.fEduV"] },
+    knowsLanguage: ["English", "Danish", "Albanian", "Spanish"],
+    homeLocation: { "@type": "Place", name: "Barcelona, Spain" },
     workLocation: ["Barcelona, Spain", "Madrid, Spain", "Helsinki, Finland"].map((name) => ({ "@type": "Place", name })),
     knowsAbout: ["Construction technology", "Computer vision", "IoT sensors", "International business"],
-    sameAs: ["https://www.linkedin.com/in/endritkola/"],
+    sameAs: ["https://www.linkedin.com/in/endritkola/", "https://x.com/endritkola"],
   },
+  { "@type": "Organization", "@id": "https://infrax.live/#organization", name: "InfraX", url: "https://infrax.live", founder: { "@id": PERSON_ID } },
   { "@type": "WebSite", "@id": WEBSITE_ID, name: "WorkGuardAI", url: `${config.baseUrl}/`, publisher: { "@id": ORG_ID }, inLanguage: config.languages },
 ];
 const jsonLd = (extra) => `<script type="application/ld+json">${JSON.stringify({ "@context": "https://schema.org", "@graph": [...schemaGraph, ...extra] }).replace(/</g, "\\u003c")}</script>`;
@@ -79,6 +85,16 @@ for (const item of news) {
     }
   }
   if (item.article?.draft) console.warn(`DRAFT, not ready to publish: news/${item.id}/`);
+}
+
+// A video may only be published once its details are filled in.
+for (const v of videos) {
+  const empty = ['id', 'title', 'channel', 'uploadDate'].filter((k) => !v[k]);
+  for (const lang of LANGS) {
+    if (!v.description?.[lang]) empty.push(`description.${lang}`);
+    if (v.pressNote && !v.pressNote[lang]) empty.push(`pressNote.${lang}`);
+  }
+  if (empty.length) { console.error(`media.json: "${v.id}" is published but missing ${empty.join(', ')}`); problems++; }
 }
 
 // Dates: "25–26 Nov 2026", written the way each language writes it.
@@ -106,6 +122,31 @@ const shareLinks = (url, title, t) => {
             <button type="button" class="share-native" data-share-title="${esc(title)}" data-share-url="${esc(url)}" hidden>${esc(text(t, 'share.native'))}</button>
           </div>`;
 };
+
+// Talk videos: the player is loaded from YouTube only after a click (see site.js).
+const embedUrl = (v) => `https://www.youtube-nocookie.com/embed/${v.id}?start=${v.start}`;
+const watchUrl = (v) => `https://www.youtube.com/watch?v=${v.id}`;
+const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+// The event date if known (only the year until it is confirmed), otherwise the publish date.
+const videoDate = (v, lang) => (!v.eventDate ? formatDate(lang, v.uploadDate) : v.eventDateConfirmed ? formatDate(lang, v.eventDate) : v.eventDate.slice(0, 4));
+const videoCard = (v, lang, t, onPress) => `      <article class="video-card">
+        <div class="video-frame">
+          <button type="button" class="video-play" data-embed="${esc(embedUrl(v))}" data-title="${esc(v.title)} (YouTube)" aria-label="${esc(`${text(t, 'media.play')}: ${v.title}`)}">
+            <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="31"/><path d="M26 20l20 12-20 12z"/></svg>
+            <span>${esc(text(t, 'media.note'))}</span>
+          </button>
+        </div>
+        <h3>${esc(v.title)}</h3>
+        <p class="video-meta mono">${esc(videoDate(v, lang))} · ${esc(v.channel)}</p>
+        <p>${esc(v.description[lang])}</p>${onPress && v.pressNote ? `
+        <p class="video-note">${esc(v.pressNote[lang])}</p>` : ''}
+        <p><a href="${esc(`${watchUrl(v)}&t=${v.start}s`)}" rel="noopener" target="_blank">${esc(text(t, 'media.watch').replace('{time}', clock(v.start)))}<span class="visually-hidden">: ${esc(v.title)} ${esc(text(t, 'newtab'))}</span></a></p>
+      </article>`;
+const videoCards = (lang, t, onPress) => `    <div class="video-list">\n${videos.map((v) => videoCard(v, lang, t, onPress)).join('\n')}\n    </div>`;
+const videoSchema = (v, lang) => ({
+  '@type': 'VideoObject', '@id': `${watchUrl(v)}#video`, name: v.title, description: v.description[lang],
+  thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, uploadDate: v.uploadDate, embedUrl: embedUrl(v), contentUrl: watchUrl(v), mentions: { "@id": PERSON_ID },
+});
 
 const eventRow = (item, lang, home, t) => {
   const { event } = item;
@@ -165,7 +206,7 @@ for (const lang of LANGS) {
   const missing = [...usedKeys].filter((k) => !(k in t));
   if (missing.length) console.warn(`${lang}: ${missing.length} missing, using English: ${missing.join(', ')}`);
 
-  for (const { template, slug, item, profile, title: titleKey, description: descriptionKey } of PAGES) {
+  for (const { template, slug, item, profile, videos: hasVideos, title: titleKey, description: descriptionKey } of PAGES) {
     const depth = (lang === 'en' ? 0 : 1) + slug.split('/').filter(Boolean).length;
     const base = '../'.repeat(depth);
     const langnav = LANGS.map((l) => {
@@ -213,7 +254,9 @@ for (const lang of LANGS) {
       press: `${base}${pathOf(lang)}press/`,
       conceptPage: `${base}${pathOf(lang)}concept/`,
       founderPage: `${base}${pathOf(lang)}founder/`,
-      jsonld: jsonLd(profile ? [{ "@type": "ProfilePage", url: urlOf(lang, slug), inLanguage: lang, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : []),
+      videoCards: videoCards(lang, t, false),
+      videoCardsPress: videoCards(lang, t, true),
+      jsonld: jsonLd([...(hasVideos ? videos.map((v) => videoSchema(v, lang)) : []), ...(profile ? [{ "@type": "ProfilePage", url: urlOf(lang, slug), inLanguage: lang, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : [])]),
       // The hero's second button appears once site.config.json has a deck link.
       deckButton: config.deckUrl ? `<a class="btn btn-ghost" href="${esc(config.deckUrl)}">${esc(text(t, 'home.deck'))}</a>` : '',
       eventList: upcoming.map((n) => eventRow(n, lang, home, t)).join('\n'),
