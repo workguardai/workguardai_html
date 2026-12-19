@@ -49,6 +49,9 @@ for (const page of pages) {
     } catch { fail(`${page}: invalid JSON-LD`); }
   }
 
+  // Styles and scripts need a version, or visitors can get a new page with old cached styles.
+  if (/site\.(?:css|js)"/.test(html)) fail(`${page}: site.css or site.js without ?v=`);
+
   // Local links and images must exist.
   for (const [, url] of html.matchAll(/(?:href|src)="([^"#?]+)[^"]*"/g)) {
     if (/^(https?:|mailto:|data:)/.test(url)) continue;
