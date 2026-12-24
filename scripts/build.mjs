@@ -3,12 +3,15 @@
 //   xx  -> the same under xx/
 // News, articles and upcoming events all come from src/news.json.
 // Run: node scripts/build.mjs
+// Pages marked as a draft are skipped. Add --drafts to preview them in drafts/, which is never published.
 import { createHash } from 'node:crypto';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 
 const config = JSON.parse(await readFile('site.config.json', 'utf8'));
 const news = JSON.parse(await readFile('src/news.json', 'utf8')).items.sort((a, b) => b.date.localeCompare(a.date));
 const videos = JSON.parse(await readFile('src/media.json', 'utf8')).videos.filter((v) => v.published);
+const { draft: foundersDraft, founders } = JSON.parse(await readFile('src/founders.json', 'utf8'));
+const withDrafts = process.argv.includes('--drafts');
 const articleTemplate = await readFile('src/article.html', 'utf8');
 const PAGES = [
   { template: await readFile('src/page.html', 'utf8'), slug: '', title: 'meta.title', description: 'meta.description' },
@@ -17,6 +20,7 @@ const PAGES = [
   { template: await readFile('src/press.html', 'utf8'), slug: 'press/', title: 'press.title', description: 'press.metaDesc', videos: true },
   { template: await readFile('src/concept.html', 'utf8'), slug: 'concept/', title: 'cp.title', description: 'cp.metaDesc' },
   { template: await readFile('src/founder.html', 'utf8'), slug: 'founder/', title: 'fd.title', description: 'fd.metaDesc', profile: true, videos: true },
+  { template: await readFile('src/founders.html', 'utf8'), slug: 'news/albanian-founders-to-watch/', title: 'fw.title', description: 'fw.metaDesc', collection: true, langs: ['en'], draft: foundersDraft },
   ...news.filter((n) => n.article).map((item) => ({ template: articleTemplate, slug: `news/${item.id}/`, item })),
 ];
 const LANGS = config.languages;
@@ -76,7 +80,9 @@ const PARTIALS = {
   homeDevices: await readFile('src/partials/home-devices.html', 'utf8'),
   homeFlow: await readFile('src/partials/home-flow.html', 'utf8'),
 };
-const usedKeys = new Set([...PAGES.map(({ template }) => template), ...Object.values(PARTIALS)].flatMap((template) => [...template.matchAll(/\{\{([^@}][^}]*)\}\}/g)].map((m) => m[1])));
+const langsOf = (page) => page.langs ?? LANGS; // a page may exist in some languages only
+const usedKeysIn = (lang) => new Set([...PAGES.filter((page) => langsOf(page).includes(lang)).map(({ template }) => template), ...Object.values(PARTIALS)].flatMap((template) => [...template.matchAll(/\{\{([^@}][^}]*)\}\}/g)].map((m) => m[1])));
+const usedKeys = usedKeysIn('en');
 let problems = 0;
 
 // Every news text must exist in every language.
@@ -200,6 +206,30 @@ const newsItem = (item, lang, base, t) => {
         </li>`;
 };
 
+// Profiles on the founders page. While the page is a draft without founders, one empty block shows the layout.
+const FOUNDER_FIELDS = ['name', 'company', 'city', 'builds'];
+founders.forEach((f, i) => {
+  const empty = FOUNDER_FIELDS.filter((k) => !f[k]);
+  if (!f.source?.label || !/^https:\/\//.test(f.source?.url ?? '')) empty.push('source');
+  if (f.interview?.length !== 3 || f.interview.some(({ q, a }) => !q || !a)) empty.push('interview (3 questions with answers)');
+  if (empty.length) { console.error(`founders.json: founder ${i + 1} (${f.name || 'no name'}) is missing ${empty.join(', ')}`); problems++; }
+});
+if (!foundersDraft && !founders.length) { console.error('founders.json: the page cannot be published without founders'); problems++; }
+
+const todo = (label) => `<span class="todo">[${esc(label)}]</span>`;
+const founderProfile = (f, t) => `    <article class="founder-profile">
+      <h2>${f ? esc(f.name) : todo('Name')}</h2>
+      <dl class="press-facts">
+        <div><dt>${esc(text(t, 'fw.company'))}</dt><dd>${f ? esc(f.company) : todo('Company')}</dd></div>
+        <div><dt>${esc(text(t, 'fw.city'))}</dt><dd>${f ? esc(f.city) : todo('City')}</dd></div>
+        <div><dt>${esc(text(t, 'fw.builds'))}</dt><dd>${f ? esc(f.builds) : todo('What they build')}</dd></div>
+        <div><dt>${esc(text(t, 'fw.source'))}</dt><dd>${f ? `<a href="${esc(f.source.url)}" rel="noopener" target="_blank">${esc(f.source.label)}<span class="visually-hidden"> ${esc(text(t, 'newtab'))}</span></a>` : todo('Source link')}</dd></div>
+      </dl>
+${(f?.interview ?? [1, 2, 3]).map((x, i) => `      <h3>${f ? esc(x.q) : todo(`Question ${i + 1}`)}</h3>
+      <p>${f ? esc(x.a) : todo(`Answer ${i + 1}`)}</p>`).join('\n')}
+    </article>`;
+const founderProfiles = (t) => (founders.length ? founders : foundersDraft ? [null] : []).map((f) => founderProfile(f, t)).join('\n');
+
 // Upcoming events, soonest first. The page also carries this list so the banner
 // moves on by itself when an event ends, without waiting for a rebuild.
 const today = new Date().toISOString().slice(0, 10);
@@ -217,19 +247,23 @@ for (const key of usedKeys) {
 
 for (const lang of LANGS) {
   const t = dicts[lang];
-  const missing = [...usedKeys].filter((k) => !(k in t));
+  const missing = [...usedKeysIn(lang)].filter((k) => !(k in t));
   if (missing.length) console.warn(`${lang}: ${missing.length} missing, using English: ${missing.join(', ')}`);
 
-  for (const { template, slug, item, profile, videos: hasVideos, title: titleKey, description: descriptionKey } of PAGES) {
-    const depth = (lang === 'en' ? 0 : 1) + slug.split('/').filter(Boolean).length;
+  for (const page of PAGES) {
+    const { template, slug, item, profile, collection, draft, videos: hasVideos, title: titleKey, description: descriptionKey } = page;
+    const pageLangs = langsOf(page);
+    if (!pageLangs.includes(lang) || (draft && !withDrafts)) continue;
+    const root = draft ? 'drafts/' : '';
+    const depth = (root + pathOf(lang) + slug).split('/').filter(Boolean).length;
     const base = '../'.repeat(depth);
-    const langnav = LANGS.map((l) => {
-      const href = base + pathOf(l) + slug || './';
+    const langnav = pageLangs.map((l) => {
+      const href = base + root + pathOf(l) + slug || './';
       const current = l === lang ? ' aria-current="true"' : '';
       return `        <a href="${href}" hreflang="${l}" lang="${l}" title="${NAMES[l]}"${current}>${LABELS[l]}</a>`;
     }).join('\n');
     const alternates = [
-      ...LANGS.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlOf(l, slug)}">`),
+      ...pageLangs.map((l) => `<link rel="alternate" hreflang="${l}" href="${urlOf(l, slug)}">`),
       `<link rel="alternate" hreflang="x-default" href="${urlOf('en', slug)}">`,
     ].join('\n');
     const formReady = Boolean(config.formspreeId);
@@ -261,18 +295,21 @@ for (const lang of LANGS) {
       canonical: urlOf(lang, slug),
       alternates,
       langnav,
-      robots: config.noindex || !indexable(lang) || item?.article.draft ? '<meta name="robots" content="noindex">' : '',
+      robots: config.noindex || !indexable(lang) || draft || item?.article.draft ? '<meta name="robots" content="noindex">' : '',
       pageTitle: esc(pageTitle),
       pageDescription: esc(pageDescription),
       og: [...og, ...twitter].join('\n'),
       press: `${base}${pathOf(lang)}press/`,
       conceptPage: `${base}${pathOf(lang)}concept/`,
       founderPage: `${base}${pathOf(lang)}founder/`,
+      // Appears by itself once the page is published
+      foundersLink: !foundersDraft && lang === 'en' ? `    <p><a class="link-arrow" href="${base}news/albanian-founders-to-watch/">${esc(text(t, 'fw.h1'))} <span aria-hidden="true">→</span></a></p>\n` : '',
+      founderProfiles: collection ? founderProfiles(t) : '',
       cssV: assetVersion.css,
       jsV: assetVersion.js,
       videoCards: videoCards(lang, t, false, base),
       videoCardsPress: videoCards(lang, t, true, base),
-      jsonld: jsonLd([...(hasVideos ? videos.map((v) => videoSchema(v, lang)) : []), ...(profile ? [{ "@type": "ProfilePage", "@id": `${urlOf(lang, slug)}#webpage`, url: urlOf(lang, slug), name: pageTitle, description: pageDescription, inLanguage: lang, isPartOf: { "@id": WEBSITE_ID }, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : [])]),
+      jsonld: jsonLd([...(hasVideos ? videos.map((v) => videoSchema(v, lang)) : []), ...(profile ? [{ "@type": "ProfilePage", "@id": `${urlOf(lang, slug)}#webpage`, url: urlOf(lang, slug), name: pageTitle, description: pageDescription, inLanguage: lang, isPartOf: { "@id": WEBSITE_ID }, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : []), ...(collection ? [{ "@type": "CollectionPage", "@id": `${urlOf(lang, slug)}#webpage`, url: urlOf(lang, slug), name: pageTitle, description: pageDescription, inLanguage: lang, isPartOf: { "@id": WEBSITE_ID }, author: { "@id": PERSON_ID } }] : [])]),
       // The hero's second button appears once site.config.json has a deck link.
       deckButton: config.deckUrl ? `<a class="btn btn-ghost" href="${esc(config.deckUrl)}">${esc(text(t, 'home.deck'))}</a>` : '',
       eventList: upcoming.map((n) => eventRow(n, lang, home, t)).join('\n'),
@@ -300,7 +337,7 @@ for (const lang of LANGS) {
     const status = t._meta?.status ?? 'unknown';
     html = html.replace('<!doctype html>', `<!doctype html>\n<!-- Generated by scripts/build.mjs from src/i18n/${lang}.json (${status}). Do not edit by hand. -->`);
 
-    const dir = pathOf(lang) + slug;
+    const dir = root + pathOf(lang) + slug;
     if (dir) await mkdir(dir, { recursive: true });
     await writeFile(`${dir}index.html`, html);
     console.log(`wrote ${dir}index.html${status === 'needs native review' ? '  (needs native review)' : ''}`);
@@ -308,7 +345,7 @@ for (const lang of LANGS) {
 }
 
 // robots.txt and sitemap.xml (indexable pages only)
-const sitemapUrls = config.noindex ? [] : LANGS.filter(indexable).flatMap((lang) => PAGES.filter(({ item }) => !item?.article.draft).map(({ slug }) => urlOf(lang, slug)));
+const sitemapUrls = config.noindex ? [] : LANGS.filter(indexable).flatMap((lang) => PAGES.filter((page) => langsOf(page).includes(lang) && !page.draft && !page.item?.article.draft).map(({ slug }) => urlOf(lang, slug)));
 await writeFile('robots.txt', config.noindex
   ? 'User-agent: *\nDisallow: /\n'
   : `User-agent: *\nAllow: /\n\nSitemap: ${config.baseUrl}/sitemap.xml\n`);

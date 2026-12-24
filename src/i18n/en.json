@@ -677,5 +677,16 @@
   "media.kind.podcast": "Podcast",
   "media.kind.panel": "Panel",
   "fd.lCrunchbase": "Endrit Kola on Crunchbase",
-  "fd.lCrunchbaseCo": "WorkGuardAI on Crunchbase"
+  "fd.lCrunchbaseCo": "WorkGuardAI on Crunchbase",
+  "fw.title": "Albanian Founders to Watch in Europe",
+  "fw.metaDesc": "Stories of Albanian founders building startups in Europe and the diaspora, curated by Endrit Kola, founder of WorkGuardAI.",
+  "fw.h1": "Albanian founders to watch in Europe",
+  "fw.intro": "I'm Endrit Kola, founder of WorkGuardAI. This is a growing list of Albanian founders I think are worth following. It is not a ranking, and no one pays to be included.",
+  "fw.howH": "How founders are chosen",
+  "fw.how": "Albanian roots, a working product and building now.",
+  "fw.company": "Company",
+  "fw.city": "City",
+  "fw.builds": "What they build",
+  "fw.source": "Source",
+  "fw.about": "About Endrit Kola"
 }

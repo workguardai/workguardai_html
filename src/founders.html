@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="{{@lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{@pageTitle}}</title>
+<meta name="description" content="{{@pageDescription}}">
+{{@robots}}
+{{@og}}
+{{@jsonld}}
+<meta name="theme-color" content="#0E0B2B">
+<link rel="icon" href="{{@base}}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" type="image/png" sizes="32x32" href="{{@base}}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="{{@base}}assets/img/favicon-48.png">
+<link rel="apple-touch-icon" href="{{@base}}assets/img/apple-touch-icon.png">
+<link rel="canonical" href="{{@canonical}}">
+{{@alternates}}
+<link rel="preload" href="{{@base}}assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{{@base}}assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{@base}}assets/css/site.css?v={{@cssV}}">
+</head>
+<body>
+<a class="skip" href="#main">{{skip}}</a>
+
+<header class="site-header">
+  <div class="container">
+    <a class="brand" href="{{@home}}" aria-label="{{home}}"><i aria-hidden="true"></i>WorkGuardAI</a>
+    <div class="header-end">
+      <nav class="lang" aria-label="{{nav.language}}">
+{{@langnav}}
+      </nav>
+      <a class="btn btn-primary btn-small header-cta" href="{{@home}}#contact">{{home.book}}</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="news-page press founders">
+  <div class="container">
+    <p class="sec-index mono"><a href="{{@newsPage}}">{{news.all}}</a></p>
+    <h1>{{fw.h1}}</h1>
+    <p class="founder-lead">{{fw.intro}}</p>
+
+    <h2>{{fw.howH}}</h2>
+    <p>{{fw.how}}</p>
+
+{{@founderProfiles}}
+    <p class="article-cta"><a class="link-arrow" href="{{@founderPage}}">{{fw.about}} <span aria-hidden="true">→</span></a></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-base mono" style="margin-top:0"><span>© 2026 WorkGuardAI</span><span>{{footer.base}}</span></div>
+  </div>
+</footer>
+<script src="{{@base}}assets/js/site.js?v={{@jsV}}" defer></script>
+</body>
+</html>

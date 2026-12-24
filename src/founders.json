@@ -1,0 +1,17 @@
+{
+  "_help": "Founders shown on /news/albanian-founders-to-watch/. Add only real people, with their permission and a source. Every field is required. To publish the page, set draft to false and run the build.",
+  "_example": {
+    "name": "",
+    "company": "",
+    "city": "",
+    "builds": "What they build, in one or two sentences",
+    "source": { "label": "", "url": "https://" },
+    "interview": [
+      { "q": "", "a": "" },
+      { "q": "", "a": "" },
+      { "q": "", "a": "" }
+    ]
+  },
+  "draft": true,
+  "founders": []
+}
