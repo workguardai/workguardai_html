@@ -211,7 +211,7 @@ const FOUNDER_FIELDS = ['name', 'company', 'city', 'builds'];
 founders.forEach((f, i) => {
   const empty = FOUNDER_FIELDS.filter((k) => !f[k]);
   if (!f.source?.label || !/^https:\/\//.test(f.source?.url ?? '')) empty.push('source');
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.reviewed ?? '')) empty.push('reviewed (the date Endrit reviewed it)');
+  if (!f.curator && !/^\d{4}-\d{2}-\d{2}$/.test(f.reviewed ?? '')) empty.push('reviewed (the date Endrit reviewed it)');
   if ((f.interview ?? []).length > 3 || (f.interview ?? []).some(({ q, a }) => !q || !a)) empty.push('interview (up to 3 questions, each with an answer)');
   if (empty.length) { console.error(`founders.json: founder ${i + 1} (${f.name || 'no name'}) is missing ${empty.join(', ')}`); problems++; }
 });
@@ -219,7 +219,7 @@ founders.forEach((f, i) => {
 const todo = (label) => `<span class="todo">[${esc(label)}]</span>`;
 const founderProfile = (f, t) => `    <article class="founder-profile">
       <h2>${f ? esc(f.name) : todo('Name')}</h2>
-      <p class="reviewed"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(text(t, 'fw.reviewedBy'))} · ${f ? `<time datetime="${esc(f.reviewed)}">${esc(formatDate('en', f.reviewed))}</time>` : todo('Date')}</p>
+      ${f?.curator ? `<p class="reviewed">${esc(text(t, 'fw.curator'))}</p>` : `<p class="reviewed"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(text(t, 'fw.reviewedBy'))} · ${f ? `<time datetime="${esc(f.reviewed)}">${esc(formatDate('en', f.reviewed))}</time>` : todo('Date')}</p>`}
       <dl class="press-facts">
         <div><dt>${esc(text(t, 'fw.company'))}</dt><dd>${f ? esc(f.company) : todo('Company')}</dd></div>
         <div><dt>${esc(text(t, 'fw.city'))}</dt><dd>${f ? esc(f.city) : todo('City')}</dd></div>
