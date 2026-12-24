@@ -272,7 +272,7 @@ for (const lang of LANGS) {
       jsV: assetVersion.js,
       videoCards: videoCards(lang, t, false, base),
       videoCardsPress: videoCards(lang, t, true, base),
-      jsonld: jsonLd([...(hasVideos ? videos.map((v) => videoSchema(v, lang)) : []), ...(profile ? [{ "@type": "ProfilePage", url: urlOf(lang, slug), inLanguage: lang, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : [])]),
+      jsonld: jsonLd([...(hasVideos ? videos.map((v) => videoSchema(v, lang)) : []), ...(profile ? [{ "@type": "ProfilePage", "@id": `${urlOf(lang, slug)}#webpage`, url: urlOf(lang, slug), name: pageTitle, description: pageDescription, inLanguage: lang, isPartOf: { "@id": WEBSITE_ID }, mainEntity: { "@id": PERSON_ID }, about: { "@id": PERSON_ID } }] : [])]),
       // The hero's second button appears once site.config.json has a deck link.
       deckButton: config.deckUrl ? `<a class="btn btn-ghost" href="${esc(config.deckUrl)}">${esc(text(t, 'home.deck'))}</a>` : '',
       eventList: upcoming.map((n) => eventRow(n, lang, home, t)).join('\n'),
