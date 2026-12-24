@@ -20,7 +20,7 @@ const PAGES = [
   { template: await readFile('src/press.html', 'utf8'), slug: 'press/', title: 'press.title', description: 'press.metaDesc', videos: true },
   { template: await readFile('src/concept.html', 'utf8'), slug: 'concept/', title: 'cp.title', description: 'cp.metaDesc' },
   { template: await readFile('src/founder.html', 'utf8'), slug: 'founder/', title: 'fd.title', description: 'fd.metaDesc', profile: true, videos: true },
-  { template: await readFile('src/founders.html', 'utf8'), slug: 'news/albanian-founders-to-watch/', title: 'fw.title', description: 'fw.metaDesc', collection: true, langs: ['en'], draft: foundersDraft },
+  { template: await readFile('src/founders.html', 'utf8'), slug: 'news/albanian-founders-to-watch/', title: 'fw.title', description: 'fw.metaDesc', collection: true, langs: ['en'], draft: foundersDraft, noindex: founders.length < 3 },
   ...news.filter((n) => n.article).map((item) => ({ template: articleTemplate, slug: `news/${item.id}/`, item })),
 ];
 const LANGS = config.languages;
@@ -211,14 +211,15 @@ const FOUNDER_FIELDS = ['name', 'company', 'city', 'builds'];
 founders.forEach((f, i) => {
   const empty = FOUNDER_FIELDS.filter((k) => !f[k]);
   if (!f.source?.label || !/^https:\/\//.test(f.source?.url ?? '')) empty.push('source');
-  if (f.interview?.length !== 3 || f.interview.some(({ q, a }) => !q || !a)) empty.push('interview (3 questions with answers)');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(f.reviewed ?? '')) empty.push('reviewed (the date Endrit reviewed it)');
+  if ((f.interview ?? []).length > 3 || (f.interview ?? []).some(({ q, a }) => !q || !a)) empty.push('interview (up to 3 questions, each with an answer)');
   if (empty.length) { console.error(`founders.json: founder ${i + 1} (${f.name || 'no name'}) is missing ${empty.join(', ')}`); problems++; }
 });
-if (!foundersDraft && !founders.length) { console.error('founders.json: the page cannot be published without founders'); problems++; }
 
 const todo = (label) => `<span class="todo">[${esc(label)}]</span>`;
 const founderProfile = (f, t) => `    <article class="founder-profile">
       <h2>${f ? esc(f.name) : todo('Name')}</h2>
+      <p class="reviewed"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${esc(text(t, 'fw.reviewedBy'))} · ${f ? `<time datetime="${esc(f.reviewed)}">${esc(formatDate('en', f.reviewed))}</time>` : todo('Date')}</p>
       <dl class="press-facts">
         <div><dt>${esc(text(t, 'fw.company'))}</dt><dd>${f ? esc(f.company) : todo('Company')}</dd></div>
         <div><dt>${esc(text(t, 'fw.city'))}</dt><dd>${f ? esc(f.city) : todo('City')}</dd></div>
@@ -228,7 +229,7 @@ const founderProfile = (f, t) => `    <article class="founder-profile">
 ${(f?.interview ?? [1, 2, 3]).map((x, i) => `      <h3>${f ? esc(x.q) : todo(`Question ${i + 1}`)}</h3>
       <p>${f ? esc(x.a) : todo(`Answer ${i + 1}`)}</p>`).join('\n')}
     </article>`;
-const founderProfiles = (t) => (founders.length ? founders : foundersDraft ? [null] : []).map((f) => founderProfile(f, t)).join('\n');
+const founderProfiles = (t) => (founders.length ? founders : foundersDraft ? [null] : []).map((f) => founderProfile(f, t)).join('\n') || `    <p>${esc(text(t, 'fw.none'))}</p>`;
 
 // Upcoming events, soonest first. The page also carries this list so the banner
 // moves on by itself when an event ends, without waiting for a rebuild.
@@ -251,7 +252,7 @@ for (const lang of LANGS) {
   if (missing.length) console.warn(`${lang}: ${missing.length} missing, using English: ${missing.join(', ')}`);
 
   for (const page of PAGES) {
-    const { template, slug, item, profile, collection, draft, videos: hasVideos, title: titleKey, description: descriptionKey } = page;
+    const { template, slug, item, profile, collection, draft, noindex, videos: hasVideos, title: titleKey, description: descriptionKey } = page;
     const pageLangs = langsOf(page);
     if (!pageLangs.includes(lang) || (draft && !withDrafts)) continue;
     const root = draft ? 'drafts/' : '';
@@ -295,7 +296,7 @@ for (const lang of LANGS) {
       canonical: urlOf(lang, slug),
       alternates,
       langnav,
-      robots: config.noindex || !indexable(lang) || draft || item?.article.draft ? '<meta name="robots" content="noindex">' : '',
+      robots: config.noindex || !indexable(lang) || draft || noindex || item?.article.draft ? '<meta name="robots" content="noindex">' : '',
       pageTitle: esc(pageTitle),
       pageDescription: esc(pageDescription),
       og: [...og, ...twitter].join('\n'),
@@ -305,6 +306,11 @@ for (const lang of LANGS) {
       // Appears by itself once the page is published
       foundersLink: !foundersDraft && lang === 'en' ? `    <p><a class="link-arrow" href="${base}news/albanian-founders-to-watch/">${esc(text(t, 'fw.h1'))} <span aria-hidden="true">→</span></a></p>\n` : '',
       founderProfiles: collection ? founderProfiles(t) : '',
+      foundersPrivacy: !foundersDraft || withDrafts ? `    <p>${esc(text(t, 'privacy.founders'))}</p>\n` : '',
+      // The form does not send while the page is a draft
+      foundersAction: formReady && !foundersDraft ? `https://formspree.io/f/${config.formspreeId}` : '#',
+      foundersDisabled: formReady && !foundersDraft ? '' : ' disabled',
+      foundersTodo: foundersDraft ? ' <span class="todo">[Preview: sending is switched off]</span>' : '',
       cssV: assetVersion.css,
       jsV: assetVersion.js,
       videoCards: videoCards(lang, t, false, base),
@@ -345,7 +351,7 @@ for (const lang of LANGS) {
 }
 
 // robots.txt and sitemap.xml (indexable pages only)
-const sitemapUrls = config.noindex ? [] : LANGS.filter(indexable).flatMap((lang) => PAGES.filter((page) => langsOf(page).includes(lang) && !page.draft && !page.item?.article.draft).map(({ slug }) => urlOf(lang, slug)));
+const sitemapUrls = config.noindex ? [] : LANGS.filter(indexable).flatMap((lang) => PAGES.filter((page) => langsOf(page).includes(lang) && !page.draft && !page.noindex && !page.item?.article.draft).map(({ slug }) => urlOf(lang, slug)));
 await writeFile('robots.txt', config.noindex
   ? 'User-agent: *\nDisallow: /\n'
   : `User-agent: *\nAllow: /\n\nSitemap: ${config.baseUrl}/sitemap.xml\n`);

@@ -1,16 +1,29 @@
 {
-  "_help": "Founders shown on /news/albanian-founders-to-watch/. Add only real people, with their permission and a source. Every field is required. To publish the page, set draft to false and run the build.",
+  "_help": "Founders shown on /news/albanian-founders-to-watch/. Add only founders who applied or agreed, and whom Endrit has reviewed. 'reviewed' is the review date, YYYY-MM-DD. 'interview' may hold 0 to 3 answers. To publish the page, set draft to false, update the date in privacy.updated in every language, and run the build. The page stays out of search engines until 3 founders are listed.",
   "_example": {
     "name": "",
     "company": "",
     "city": "",
     "builds": "What they build, in one or two sentences",
-    "source": { "label": "", "url": "https://" },
+    "source": {
+      "label": "",
+      "url": "https://"
+    },
     "interview": [
-      { "q": "", "a": "" },
-      { "q": "", "a": "" },
-      { "q": "", "a": "" }
-    ]
+      {
+        "q": "",
+        "a": ""
+      },
+      {
+        "q": "",
+        "a": ""
+      },
+      {
+        "q": "",
+        "a": ""
+      }
+    ],
+    "reviewed": "YYYY-MM-DD"
   },
   "draft": true,
   "founders": []

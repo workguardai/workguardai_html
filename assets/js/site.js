@@ -91,6 +91,22 @@ document.querySelectorAll('form[data-sending]').forEach((form) => {
   if (option) form.querySelector('.field:not([hidden]) input:not([type="radio"])').focus({ preventScroll: true });
 })();
 
+// Founder form: applying for yourself and suggesting someone else need different fields.
+(() => {
+  const form = document.getElementById('founder-form');
+  if (!form) return;
+  const apply = () => {
+    const { key } = form.querySelector('input[name="about"]:checked').dataset;
+    form.querySelectorAll('[data-for]').forEach((block) => {
+      block.hidden = block.dataset.for !== key;
+      block.querySelectorAll('input, textarea').forEach((field) => { field.disabled = block.hidden; });
+    });
+    form.elements._subject.value = key === 'self' ? 'WorkGuardAI: Founder application' : 'WorkGuardAI: Founder suggestion';
+  };
+  form.addEventListener('change', (event) => { if (event.target === form || event.target.name === 'about') apply(); });
+  apply();
+})();
+
 // Share links: copy the link, and offer the device's own share sheet where there is one.
 document.querySelectorAll('a[data-copy]').forEach((link) => {
   link.addEventListener('click', async (event) => {

@@ -957,3 +957,13 @@ h1, h2, h3 { font-weight: 700; }
 .founder h3 { font-size: 1.125rem; }
 .founder-links + h3 { margin-top: var(--s-5); }
 .founder h3 + .founder-links { margin-top: var(--s-3); }
+
+/* Founders to watch */
+.curator { display: inline-flex; align-items: center; gap: var(--s-4); margin-top: var(--s-5); color: var(--ink-2); font-size: var(--fs-small); text-decoration: none; }
+.curator img { display: block; width: 56px; height: 56px; border-radius: 50%; object-fit: cover; }
+.curator strong { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.founder-profile h3 { margin-top: var(--s-5); font-size: 1.125rem; }
+.founder-profile h3 + p { margin-top: var(--s-2); }
+.founders .reviewed { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: var(--s-2) 0 var(--s-4); font-size: var(--fs-small); font-weight: 500; color: var(--brand-strong); }
+.reviewed svg { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.founders .form { margin-top: var(--s-5); }

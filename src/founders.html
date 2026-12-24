@@ -38,12 +38,49 @@
   <div class="container">
     <p class="sec-index mono"><a href="{{@newsPage}}">{{news.all}}</a></p>
     <h1>{{fw.h1}}</h1>
-    <p class="founder-lead">{{fw.intro}}</p>
+    <p>{{fw.intro}}</p>
+    <a class="curator" href="{{@founderPage}}">
+      <picture><source type="image/avif" srcset="{{@base}}assets/img/team-endrit-kola-192.avif"><img src="{{@base}}assets/img/team-endrit-kola-192.webp" width="56" height="56" decoding="async" alt=""></picture>
+      <span><strong>{{fw.curated}}</strong><br>{{fd.role}}</span>
+    </a>
+    <p><a class="link-arrow" href="#apply">{{fw.applyLink}} <span aria-hidden="true">↓</span></a></p>
 
     <h2>{{fw.howH}}</h2>
     <p>{{fw.how}}</p>
+    <p>{{fw.reviewed}}</p>
 
 {{@founderProfiles}}
+    <h2 id="apply">{{fw.applyH}}</h2>
+    <p>{{fw.applyP}}</p>
+    <form class="form" id="founder-form" aria-labelledby="apply" method="POST" action="{{@foundersAction}}"
+          data-sending="{{form.sending}}" data-success="{{fw.success}}" data-error="{{form.error}}">
+      <input type="hidden" name="_subject" value="WorkGuardAI: Founder application">
+      <input type="hidden" name="page_language" value="{{@lang}}">
+      <div class="hp" aria-hidden="true"><label>Leave empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+      <fieldset class="field field-full">
+        <legend>{{fw.who}}</legend>
+        <div class="radios">
+          <label><input type="radio" name="about" value="Myself" data-key="self" checked> {{fw.self}}</label>
+          <label><input type="radio" name="about" value="Another founder" data-key="other"> {{fw.other}}</label>
+        </div>
+      </fieldset>
+      <div class="field"><label for="w-name">{{fw.name}}</label><input id="w-name" name="founder_name" type="text" required></div>
+      <div class="field"><label for="w-email">{{fw.email}}</label><input id="w-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="field" data-for="self"><label for="w-company">{{fw.company}}</label><input id="w-company" name="company" type="text" autocomplete="organization" required></div>
+      <div class="field" data-for="self"><label for="w-city">{{fw.city}}</label><input id="w-city" name="city" type="text" required></div>
+      <div class="field field-full" data-for="self"><label for="w-builds">{{fw.buildsQ}}</label><textarea id="w-builds" name="builds" maxlength="400" required></textarea></div>
+      <div class="field field-full"><label for="w-link">{{fw.link}}</label><input id="w-link" name="link" type="text" inputmode="url" autocapitalize="none" required></div>
+      <div class="field field-full" data-for="self"><label for="w-q1">{{fw.q1}} <span class="opt">{{form.optional}}</span></label><textarea id="w-q1" name="answer_1" maxlength="600"></textarea></div>
+      <div class="field field-full" data-for="self"><label for="w-q2">{{fw.q2}} <span class="opt">{{form.optional}}</span></label><textarea id="w-q2" name="answer_2" maxlength="600"></textarea></div>
+      <div class="field field-full" data-for="self"><label for="w-q3">{{fw.q3}} <span class="opt">{{form.optional}}</span></label><textarea id="w-q3" name="answer_3" maxlength="600"></textarea></div>
+      <div class="field-full" data-for="self"><label class="consent"><input type="checkbox" name="consent" value="Has Albanian roots and agrees to be published" required> <span>{{fw.consent}}</span></label></div>
+      <div class="field-full" data-for="other" hidden><label class="consent"><input type="checkbox" name="founder_knows" value="The founder knows about this suggestion" required disabled> <span>{{fw.knows}}</span></label></div>
+      <p class="form-status" role="status" aria-live="polite" hidden></p>
+      <div class="form-foot">
+        <button class="btn btn-primary" type="submit"{{@foundersDisabled}}>{{fw.send}}</button>
+        <p>{{fw.notice}} <a href="{{@privacy}}">{{privacy.link}}</a>{{@foundersTodo}}</p>
+      </div>
+    </form>
     <p class="article-cta"><a class="link-arrow" href="{{@founderPage}}">{{fw.about}} <span aria-hidden="true">→</span></a></p>
   </div>
 </main>
