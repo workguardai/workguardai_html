@@ -25,6 +25,6 @@
     ],
     "reviewed": "YYYY-MM-DD"
   },
-  "draft": true,
+  "draft": false,
   "founders": []
 }
