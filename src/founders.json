@@ -1,5 +1,5 @@
 {
-  "_help": "Founders shown on /news/albanian-founders-to-watch/. Add only founders who applied or agreed, and whom Endrit has reviewed. 'reviewed' is the review date, YYYY-MM-DD. 'interview' may hold 0 to 3 answers. To publish the page, set draft to false, update the date in privacy.updated in every language, and run the build. The page stays out of search engines until 3 founders are listed.",
+  "_help": "Founders shown on /news/albanian-founders-to-watch/. Add only founders who applied or agreed, and whom Endrit has reviewed. 'reviewed' is the review date, YYYY-MM-DD. 'interview' may hold 0 to 3 answers. To publish the page, set draft to false, update the date in privacy.updated in every language, and run the build. The page stays out of search engines until 3 founders are listed. 'curator': true marks Endrit's own entry, which has no review mark.",
   "_example": {
     "name": "",
     "company": "",
@@ -26,5 +26,23 @@
     "reviewed": "YYYY-MM-DD"
   },
   "draft": false,
-  "founders": []
+  "founders": [
+    {
+      "name": "Endrit Kola",
+      "curator": true,
+      "company": "WorkGuardAI",
+      "city": "Barcelona",
+      "builds": "A startup registered in Finland that uses AI to track construction progress from site plans and photos. It is at prototype stage.",
+      "source": {
+        "label": "Founder story",
+        "url": "https://workguardai.com/founder/"
+      },
+      "interview": [
+        {
+          "q": "What made you start it?",
+          "a": "My father has spent decades in infrastructure. Visiting sites as a child, I saw manual checks, mistakes and miscommunication. Later I worked with IoT solutions in Scandinavia. WorkGuardAI brings those experiences together."
+        }
+      ]
+    }
+  ]
 }
