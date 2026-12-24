@@ -290,7 +290,7 @@
   "upd.unsub": "Para darse de baja, responda a cualquier correo nuestro.",
   "upd.success": "Gracias. Le escribiremos cuando haya novedades.",
   "_TODO_legal_review": "The privacy keys below changed for the updates sign-up and the interest field. Needs legal review.",
-  "privacy.updated": "Última actualización: 19 de diciembre de 2026",
+  "privacy.updated": "Última actualización: 25 de diciembre de 2026",
   "privacy.whyP2": "Si se suscribe para seguir nuestro progreso, usamos su dirección de correo para enviarle novedades ocasionales. La base jurídica es su consentimiento (artículo 6.1.a del RGPD). Puede retirarlo en cualquier momento respondiendo a cualquier correo nuestro.",
   "privacy.keepP": "Copiamos cada solicitud en nuestros propios registros y después la eliminamos de Formspree. Si una solicitud no da lugar a un piloto u otra colaboración, la eliminamos como máximo 12 meses después de nuestro último contacto. Conservamos la suscripción a las novedades hasta que se dé de baja y después la eliminamos.",
 
@@ -354,6 +354,7 @@
   "privacy.metaDesc": "Cómo trata WorkGuardAI los datos personales que envía mediante el formulario de contacto o por correo electrónico.",
   "privacy.collectP1": "Cuando envía el formulario de contacto: su nombre, organización, cargo, correo electrónico y mensaje, el interés que eligió y el idioma de la página. Según el interés, también: para un proyecto piloto, el tipo de obra y si tiene planos DWG; para una colaboración de investigación o educación, qué le gustaría explorar y sus plazos; para una reunión en un evento, el nombre del evento. Cuando nos escribe por correo: lo que escribe y su dirección de correo.",
   "privacy.collectP3": "Cuando elige Novedades: su dirección de correo, su consentimiento y el idioma de la página.",
+  "privacy.founders": "Cuando usas el formulario de la página “Albanian founders to watch in Europe”: el nombre del fundador, un enlace, tu correo electrónico y, si te presentas tú, tu empresa, ciudad, qué desarrollas, tus respuestas y tu confirmación de que tienes raíces albanesas. Los datos sobre el origen son sensibles, por lo que solo los usamos y publicamos con tu consentimiento explícito (RGPD, artículos 6(1)(a) y 9(2)(a)). Los perfiles que aprobamos son públicos en este sitio web, sin el correo electrónico. Si propones a otro fundador, usamos los datos solo para contactar con esa persona y pedirle su consentimiento. Puedes retirar tu consentimiento y pedir que se elimine un perfil en cualquier momento escribiendo a ek@workguardai.com.",
   "privacy.whyP": "Para responder a su solicitud y hablar con usted sobre un posible piloto, colaboración, reunión en un evento, solicitud de prensa u otra cooperación. La base jurídica es la aplicación, a petición suya, de medidas previas a un posible acuerdo (artículo 6.1.b del RGPD) y nuestro interés legítimo en responder a consultas comerciales (artículo 6.1.f).",
 
   "_TODO_native_review_4": "Keys below are new or changed and need a native speaker.",

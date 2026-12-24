@@ -290,7 +290,7 @@
   "upd.unsub": "Du kan afmelde dig ved at svare på en hvilken som helst e-mail fra os.",
   "upd.success": "Tak. Du hører fra os, når der er nyt.",
   "_TODO_legal_review": "The privacy keys below changed for the updates sign-up and the interest field. Needs legal review.",
-  "privacy.updated": "Senest opdateret: 19. december 2026",
+  "privacy.updated": "Senest opdateret: 25. december 2026",
   "privacy.whyP2": "Hvis du tilmelder dig for at følge vores fremskridt, bruger vi din e-mailadresse til at sende dig lejlighedsvise opdateringer. Retsgrundlaget er dit samtykke (GDPR artikel 6, stk. 1, litra a). Du kan til enhver tid trække det tilbage ved at svare på en hvilken som helst e-mail fra os.",
   "privacy.keepP": "Vi kopierer hver forespørgsel til vores egne optegnelser og sletter den derefter hos Formspree. Hvis en forespørgsel ikke fører til en pilot eller andet samarbejde, sletter vi den senest 12 måneder efter vores sidste kontakt. En tilmelding til opdateringer gemmer vi, indtil du afmelder dig, og derefter sletter vi den.",
 
@@ -354,6 +354,7 @@
   "privacy.metaDesc": "Sådan behandler WorkGuardAI de personoplysninger, du sender via kontaktformularen eller på e-mail.",
   "privacy.collectP1": "Når du sender kontaktformularen: dit navn, organisation, stilling, e-mailadresse og besked, den interesse, du valgte, og sidens sprog. Afhængigt af interessen også: for et pilotprojekt typen af byggeplads og om I har DWG-tegninger; for et forsknings- eller uddannelsessamarbejde, hvad I vil undersøge, og jeres tidsplan; for et møde til en begivenhed navnet på begivenheden. Når du skriver til os på e-mail: det, du skriver, og din e-mailadresse.",
   "privacy.collectP3": "Når du vælger Opdateringer: din e-mailadresse, dit samtykke og sidens sprog.",
+  "privacy.founders": "Når du bruger formularen på siden “Albanian founders to watch in Europe”: stifterens navn, et link, din e-mailadresse og, hvis du ansøger for dig selv, din virksomhed, by, hvad du bygger, dine svar og din bekræftelse af, at du har albanske rødder. Oplysninger om oprindelse er følsomme, så vi bruger og offentliggør dem kun med dit udtrykkelige samtykke (GDPR artikel 6, stk. 1, litra a, og artikel 9, stk. 2, litra a). Profiler, vi godkender, er offentlige på dette website uden e-mailadressen. Hvis du foreslår en anden stifter, bruger vi kun oplysningerne til at kontakte vedkommende og bede om samtykke. Du kan til enhver tid trække dit samtykke tilbage og få en profil fjernet ved at skrive til ek@workguardai.com.",
   "privacy.whyP": "Til at svare på din forespørgsel og drøfte en mulig pilot, et samarbejde, et møde til en begivenhed, en presseforespørgsel eller andet samarbejde med dig. Retsgrundlaget er at træffe foranstaltninger på din anmodning forud for en mulig aftale (GDPR artikel 6, stk. 1, litra b) og vores legitime interesse i at besvare forretningshenvendelser (artikel 6, stk. 1, litra f).",
 
   "_TODO_native_review_4": "Keys below are new or changed and need a native speaker.",
