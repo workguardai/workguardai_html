@@ -62,7 +62,7 @@ const schemaGraph = [
     hasCredential: { "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: dicts.en["fd.fEduV"] },
     knowsLanguage: ["English", "Danish", "Albanian", "Spanish"],
     homeLocation: { "@type": "Place", name: "Barcelona, Spain" },
-    workLocation: ["Barcelona, Spain", "Madrid, Spain", "Helsinki, Finland"].map((name) => ({ "@type": "Place", name })),
+    workLocation: ["Barcelona, Spain", "Helsinki, Finland"].map((name) => ({ "@type": "Place", name })),
     knowsAbout: ["Construction technology", "Computer vision", "IoT sensors", "International business"],
     sameAs: ["https://www.linkedin.com/in/endritkola/", "https://x.com/endritkola", "https://www.crunchbase.com/person/endrit-kola-88ad"],
   },
