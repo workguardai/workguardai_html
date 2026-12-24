@@ -20,7 +20,7 @@ const PAGES = [
   { template: await readFile('src/press.html', 'utf8'), slug: 'press/', title: 'press.title', description: 'press.metaDesc', videos: true },
   { template: await readFile('src/concept.html', 'utf8'), slug: 'concept/', title: 'cp.title', description: 'cp.metaDesc' },
   { template: await readFile('src/founder.html', 'utf8'), slug: 'founder/', title: 'fd.title', description: 'fd.metaDesc', profile: true, videos: true },
-  { template: await readFile('src/founders.html', 'utf8'), slug: 'news/albanian-founders-to-watch/', title: 'fw.title', description: 'fw.metaDesc', collection: true, langs: ['en'], draft: foundersDraft, noindex: founders.length < 3 },
+  { template: await readFile('src/founders.html', 'utf8'), slug: 'news/albanian-founders-to-watch/', title: 'fw.title', description: 'fw.metaDesc', collection: true, langs: ['en'], draft: foundersDraft },
   ...news.filter((n) => n.article).map((item) => ({ template: articleTemplate, slug: `news/${item.id}/`, item })),
 ];
 const LANGS = config.languages;
@@ -252,7 +252,7 @@ for (const lang of LANGS) {
   if (missing.length) console.warn(`${lang}: ${missing.length} missing, using English: ${missing.join(', ')}`);
 
   for (const page of PAGES) {
-    const { template, slug, item, profile, collection, draft, noindex, videos: hasVideos, title: titleKey, description: descriptionKey } = page;
+    const { template, slug, item, profile, collection, draft, videos: hasVideos, title: titleKey, description: descriptionKey } = page;
     const pageLangs = langsOf(page);
     if (!pageLangs.includes(lang) || (draft && !withDrafts)) continue;
     const root = draft ? 'drafts/' : '';
@@ -296,7 +296,7 @@ for (const lang of LANGS) {
       canonical: urlOf(lang, slug),
       alternates,
       langnav,
-      robots: config.noindex || !indexable(lang) || draft || noindex || item?.article.draft ? '<meta name="robots" content="noindex">' : '',
+      robots: config.noindex || !indexable(lang) || draft || item?.article.draft ? '<meta name="robots" content="noindex">' : '',
       pageTitle: esc(pageTitle),
       pageDescription: esc(pageDescription),
       og: [...og, ...twitter].join('\n'),
@@ -351,7 +351,7 @@ for (const lang of LANGS) {
 }
 
 // robots.txt and sitemap.xml (indexable pages only)
-const sitemapUrls = config.noindex ? [] : LANGS.filter(indexable).flatMap((lang) => PAGES.filter((page) => langsOf(page).includes(lang) && !page.draft && !page.noindex && !page.item?.article.draft).map(({ slug }) => urlOf(lang, slug)));
+const sitemapUrls = config.noindex ? [] : LANGS.filter(indexable).flatMap((lang) => PAGES.filter((page) => langsOf(page).includes(lang) && !page.draft && !page.item?.article.draft).map(({ slug }) => urlOf(lang, slug)));
 await writeFile('robots.txt', config.noindex
   ? 'User-agent: *\nDisallow: /\n'
   : `User-agent: *\nAllow: /\n\nSitemap: ${config.baseUrl}/sitemap.xml\n`);
